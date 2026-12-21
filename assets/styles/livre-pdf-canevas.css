@@ -1,0 +1,85 @@
+/*
+ * Copyright (c) Pace Gregory. Tous droits réservés.
+ * PDF du livre composé sur le canevas (moteur Dompdf : CSS 2.1). Pages sans marge : chaque page du canevas
+ * est une image carrée qui occupe toute la feuille.
+ */
+
+@page {
+    size: 210mm 210mm;
+    margin: 0;
+}
+
+/* Arrière-plan de l'album derrière la couverture seulement (les autres pages ont leur propre fond). */
+.fond-couverture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    height: 210mm;
+    z-index: -1;
+}
+
+.fond-couverture img {
+    display: block;
+}
+
+body {
+    margin: 0;
+    color: #2b2b2b;
+    font-family: 'DejaVu Serif', serif;
+    font-size: 10pt;
+}
+
+table {
+    width: 210mm;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 0;
+}
+
+.page-suivante {
+    page-break-before: always;
+}
+
+.feuille img {
+    display: block;
+}
+
+/* Couverture */
+.cadre-image {
+    padding: 12mm 12mm 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.cadre-image img {
+    display: block;
+    margin: 0 auto;
+}
+
+.couverture-titre {
+    padding: 12mm 12mm 0;
+    text-align: center;
+}
+
+.couverture-titre h1 {
+    margin: 0 0 3mm;
+    color: #0e5f66;
+    font-size: 30pt;
+    font-weight: bold;
+}
+
+.couverture-sous-titre {
+    margin: 0 0 6mm;
+    color: #555555;
+    font-size: 14pt;
+}
+
+.couverture-dates {
+    margin: 0;
+    color: #777777;
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 9pt;
+}

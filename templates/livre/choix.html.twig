@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer le livre · {{ voyage.nom }}{% endblock %}
+{% block lien_logo %}{{ path('gestion', {codeGestion: voyage.codeGestion}) }}{% endblock %}
+
+{% block body %}
+    <section class="titre-voyage">
+        <h1>Créer le livre</h1>
+        <p class="dates">{{ voyage.nom }} · {{ voyage.photos|length }} photo{{ voyage.photos|length > 1 ? 's' : '' }}</p>
+    </section>
+
+    <section class="carte choix-livre">
+        <h2>Mise en page automatique</h2>
+        <p>Une page par photo, rangées jour par jour, avec un texte à écrire pour chaque journée.</p>
+        <a class="bouton" href="{{ path('livre', {codeGestion: voyage.codeGestion, m: album.nom}) }}">Mise en page automatique</a>
+        {% if album.mode == 'auto' %}<p class="aide-choix">Mise en page utilisée actuellement.</p>{% endif %}
+    </section>
+
+    <section class="carte choix-livre">
+        <h2>Composer mes pages</h2>
+        <p>Je choisis la disposition de chaque page : je place des rectangles sur le canevas, puis j'y glisse mes photos. Je peux ajouter autant de pages que je veux.</p>
+        <a class="bouton" href="{{ path('canevas', {codeGestion: voyage.codeGestion, m: album.nom}) }}">Composer mes pages</a>
+        {% if album.mode == 'canevas' %}<p class="aide-choix">Mise en page utilisée actuellement.</p>{% endif %}
+    </section>
+
+    <section class="carte">
+        <h2>Mes albums</h2>
+        <p>Album en cours : <strong>{{ album.nom }}</strong>. Tu peux en garder plusieurs pour ce voyage : chaque copie se rouvre et se modifie à part.</p>
+        <a class="bouton bouton-petit bouton-clair" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Voir mes albums</a>
+    </section>
+
+    <p><a class="lien-retour" href="{{ path('gestion', {codeGestion: voyage.codeGestion}) }}">← Retour au voyage</a></p>
+{% endblock %}

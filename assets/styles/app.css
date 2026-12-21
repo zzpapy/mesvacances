@@ -1,0 +1,1500 @@
+:root {
+    --teal: #0e7c86;
+    --teal-fonce: #0a5c63;
+    --sable: #fff8ee;
+    --corail: #ff7a59;
+    --texte: #1d2b2e;
+    --gris: #6b7b7e;
+    --bord: #e6dccb;
+    --blanc: #ffffff;
+    --rayon: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--sable);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+h1, h2 {
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+/* En-tête et page */
+.entete {
+    display: flex;
+    align-items: center;
+    background: var(--teal);
+    padding: 0.75rem 1rem;
+}
+
+.logo {
+    color: var(--blanc);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Bandeau d'installation */
+.bandeau-pwa {
+    background: var(--corail);
+    color: var(--blanc);
+    padding: 0.6rem 1rem;
+}
+
+.bandeau-pwa-ligne {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.bandeau-pwa-texte {
+    flex: 1;
+    font-weight: 600;
+}
+
+.bandeau-pwa-installer {
+    background: var(--blanc);
+    color: var(--corail);
+    border: 0;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.bandeau-pwa-fermer {
+    background: transparent;
+    color: var(--blanc);
+    border: 0;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+}
+
+.bandeau-pwa-aide {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+}
+
+/* Accueil */
+.hero {
+    padding: 1.5rem 0 1rem;
+}
+
+.hero p {
+    color: var(--gris);
+    font-size: 1.05rem;
+}
+
+/* Cartes */
+.carte {
+    background: var(--blanc);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+/* Formulaires */
+.carte form > div,
+.carte form > label,
+.envoi label {
+    display: block;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0 0.85rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    background: var(--blanc);
+    color: var(--texte);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus {
+    outline: 2px solid var(--teal);
+    border-color: var(--teal);
+}
+
+.carte form ul {
+    color: #b3261e;
+    margin: 0 0 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+}
+
+.help-text {
+    margin: -0.5rem 0 0.85rem;
+    font-size: 0.85rem;
+    color: var(--gris);
+}
+
+.suggestions {
+    margin: -0.4rem 0 0.85rem;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    background: var(--blanc);
+}
+
+.suggestions button {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.suggestions li + li button {
+    border-top: 1px solid var(--bord);
+}
+
+.suggestion-vide {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--gris);
+}
+
+.suggestions button:hover {
+    background: var(--sable);
+}
+
+/* Boutons */
+.bouton {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--teal);
+    color: var(--blanc);
+    border: 0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bouton:hover {
+    background: var(--teal-fonce);
+}
+
+.bouton.actif {
+    background: var(--corail);
+}
+
+.bouton-petit {
+    display: inline-block;
+    width: auto;
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* Voyage */
+.titre-voyage {
+    padding: 0.5rem 0 1rem;
+}
+
+.dates {
+    color: var(--gris);
+    margin: 0;
+}
+
+.partage {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.partage-texte {
+    flex: 1;
+    min-width: 0;
+}
+
+.qr {
+    width: 160px;
+    height: 160px;
+    flex: none;
+}
+
+.copie {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+.copie input {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.partager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.bouton-partage {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    color: var(--blanc);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bouton-whatsapp {
+    background: #1faa59;
+}
+
+.bouton-sms {
+    background: var(--teal);
+}
+
+.bouton-mail {
+    background: #5b6b8c;
+}
+
+/* Envoi des photos */
+.envoi .bouton {
+    margin-bottom: 0.85rem;
+}
+
+.case {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-weight: 400;
+    color: var(--gris);
+}
+
+.case input {
+    margin-top: 0.3rem;
+}
+
+.barre {
+    height: 10px;
+    background: var(--bord);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.75rem;
+}
+
+.barre-interieur {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--corail);
+    transition: width 0.2s;
+}
+
+.etat {
+    min-height: 1.5rem;
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+}
+
+.etat.erreur {
+    color: #b3261e;
+}
+
+/* Jours et photos */
+.jour {
+    margin: 1.5rem 0;
+}
+
+.jour h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.compte {
+    color: var(--gris);
+    font-size: 0.9rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.hors {
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+}
+
+.vignette {
+    margin: 0;
+}
+
+.vignette-cadre {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--bord);
+}
+
+.vignette-date {
+    margin: 0.25rem 0 0;
+    color: var(--texte);
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+.vignette-date span {
+    display: block;
+    color: var(--gris);
+    font-size: 0.7rem;
+}
+
+.vignette img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vignette figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+    color: var(--blanc);
+    background: rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.croix-forme {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    margin: 0;
+}
+
+.croix {
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 0;
+    border-radius: 50%;
+    background: #d93025;
+    color: var(--blanc);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.frise {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.25rem 0 0.75rem;
+    margin-top: 1rem;
+}
+
+.frise-jour {
+    flex: none;
+    min-width: 3.8rem;
+    padding: 0.4rem 0.6rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--texte);
+    background: var(--blanc);
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+}
+
+.frise-numero {
+    display: block;
+    font-weight: 700;
+}
+
+.frise-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+.frise-compte {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--teal);
+}
+
+.jour {
+    scroll-margin-top: 1rem;
+}
+
+.carte-map {
+    height: 320px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.repere span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--blanc);
+    background: var(--corail);
+    color: var(--blanc);
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.note {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--gris);
+}
+
+/* Livre souvenir */
+.outils-livre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.lien-retour {
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.aide-livre {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--gris);
+}
+
+.livre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-livre {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 210mm;
+    aspect-ratio: 1;
+    padding: 12mm;
+    overflow: hidden;
+    background: var(--blanc);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.couverture {
+    padding: 0;
+}
+
+.couverture-carte,
+.carte-destination {
+    padding: 0;
+    overflow: hidden;
+}
+
+.carte-destination img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.couverture-photo {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.couverture-titre {
+    flex: none;
+    padding: 8mm 12mm 10mm;
+    text-align: center;
+}
+
+input.livre-titre,
+input.livre-sous-titre {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.1em 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+input.livre-titre {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--teal-fonce);
+}
+
+input.livre-sous-titre {
+    font-size: 1.2rem;
+    color: var(--gris);
+}
+
+input.livre-titre:focus,
+input.livre-sous-titre:focus {
+    outline: 0;
+    border: 0;
+    background: #f4efe4;
+}
+
+.livre-dates {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: var(--gris);
+}
+
+.page-jour-entete h2 {
+    margin: 0 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--corail);
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--teal-fonce);
+}
+
+.texte-jour {
+    margin-bottom: 0.75rem;
+    min-height: 1.5em;
+    font-family: Georgia, "Times New Roman", serif;
+    white-space: pre-wrap;
+    outline: none;
+}
+
+.texte-jour:empty::before {
+    content: attr(data-placeholder);
+    color: var(--gris);
+}
+
+.photos-page {
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 3mm;
+}
+
+.photos-1,
+.photos-2 {
+    grid-template-columns: 1fr;
+}
+
+.photos-2.photos-cote {
+    grid-template-columns: 1fr 1fr;
+}
+
+.photos-3 .photo-livre:first-child,
+.photos-5 .photo-livre:first-child {
+    grid-column: span 2;
+}
+
+.photo-livre {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 2mm;
+    background: var(--bord);
+}
+
+.photo-faible {
+    position: absolute;
+    right: 2mm;
+    bottom: 2mm;
+    left: 2mm;
+    padding: 1.5mm 2.5mm;
+    border-radius: 1.5mm;
+    background: rgba(180, 40, 20, 0.88);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.photo-livre img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@page {
+    size: 210mm 210mm;
+    margin: 0;
+}
+
+@media print {
+    body {
+        background: var(--blanc);
+    }
+
+    .entete,
+    .bandeau-pwa,
+    .outils-livre,
+    .canevas-photos,
+    .photo-faible,
+    .leaflet-control-zoom {
+        display: none !important;
+    }
+
+    .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .livre {
+        display: block;
+    }
+
+    .page-livre {
+        width: 210mm;
+        max-width: none;
+        height: 210mm;
+        aspect-ratio: auto;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page-livre:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .texte-jour:empty {
+        display: none;
+    }
+}
+
+.vide {
+    color: var(--gris);
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+.lien-gestion {
+    margin-top: 2rem;
+}
+
+@media (min-width: 600px) {
+    .grille {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .partage {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        text-align: left;
+    }
+
+    .qr {
+        align-self: center;
+    }
+
+    .deux {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Choix de la mise en page du livre */
+.choix-livre .bouton {
+    margin-top: 0.5rem;
+}
+
+.aide-choix {
+    margin: 0.5rem 0 0;
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+
+.bouton-discret {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--texte);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.bouton-discret:hover {
+    background: var(--sable);
+}
+
+.bouton-danger {
+    color: #b42814;
+}
+
+/* Éditeur de pages (canevas) */
+.canevas {
+    padding-bottom: 9rem;
+}
+
+.canevas-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.canevas-bloc {
+    max-width: 680px;
+}
+
+.canevas-outils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.canevas-outils select {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.canevas-feuille {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--blanc);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.canevas.photo-en-main .rect {
+    cursor: copy;
+}
+
+.rect {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--gris);
+    background: rgba(14, 124, 134, 0.07);
+    cursor: move;
+}
+
+.rect.avec-photo {
+    border-style: solid;
+    border-color: var(--bord);
+    background: #f4efe4;
+}
+
+.rect.selection {
+    border: 2px solid var(--teal);
+}
+
+.rect.trace {
+    border: 2px dashed var(--corail);
+    background: rgba(255, 122, 89, 0.12);
+    pointer-events: none;
+}
+
+.rect img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.rect-vide {
+    padding: 0.25rem;
+    color: var(--gris);
+    font-size: 0.75rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+.poignee {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--teal);
+    border-radius: 4px;
+    background: var(--blanc);
+}
+
+.poignee-nw {
+    top: -9px;
+    left: -9px;
+    cursor: nwse-resize;
+}
+
+.poignee-ne {
+    top: -9px;
+    right: -9px;
+    cursor: nesw-resize;
+}
+
+.poignee-sw {
+    bottom: -9px;
+    left: -9px;
+    cursor: nesw-resize;
+}
+
+.poignee-se {
+    right: -9px;
+    bottom: -9px;
+    cursor: nwse-resize;
+}
+
+.rect-outils {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: flex;
+    gap: 4px;
+}
+
+.rect-outils button {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(29, 43, 46, 0.78);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.canevas-photos {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+    border-top: 1px solid var(--bord);
+    background: var(--blanc);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.canevas-jour {
+    flex: 0 0 auto;
+}
+
+.canevas-jour-nom {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--gris);
+    font-size: 0.75rem;
+}
+
+.canevas-vignettes {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.canevas-vignette {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--sable);
+    cursor: grab;
+}
+
+.canevas-vignette img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.canevas-vignette.utilisee img {
+    opacity: 0.45;
+}
+
+.canevas-vignette.choisie {
+    border-color: var(--corail);
+}
+
+.canevas-vignette-compte {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    min-width: 20px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 20px;
+    text-align: center;
+}
+
+.outils-livre .bouton {
+    text-decoration: none;
+}
+
+.bouton-clair {
+    text-decoration: none;
+    border: 1px solid var(--teal);
+    background: var(--blanc);
+    color: var(--teal);
+}
+
+.bouton-clair:hover {
+    background: var(--sable);
+}
+
+.maquettes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+}
+
+.maquettes select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    font: inherit;
+}
+
+.liste-copies {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-copies li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--bord);
+}
+
+.liste-copies a {
+    flex: 1 1 auto;
+    color: var(--teal-fonce);
+    font-weight: 600;
+}
+
+.taille-copie {
+    color: var(--gris);
+    font-size: 0.85rem;
+}
+
+.liste-copies form {
+    margin: 0;
+}
+
+.lien-entete {
+    margin-left: auto;
+    color: var(--blanc);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fiche-entete {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.fiche-carte {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.liste-albums {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-albums li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--bord);
+}
+
+.album-infos {
+    display: flex;
+    flex: 1 1 14rem;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.album-detail {
+    color: var(--gris);
+    font-size: 0.85rem;
+}
+
+.album-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.album-actions form {
+    margin: 0;
+}
+
+.album-renommer {
+    display: flex;
+    flex: 1 1 100%;
+    gap: 0.5rem;
+}
+
+.album-renommer input {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.nom-album {
+    margin: 0;
+}
+
+.message-erreur {
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.message-info {
+    color: var(--teal-fonce);
+    font-weight: 600;
+}
+
+/* ----- Polices du livre (les mêmes sont utilisées dans le PDF) ----- */
+@font-face {
+    font-family: 'Liberation Sans';
+    font-weight: 400;
+    src: url('../polices/LiberationSans-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Liberation Sans';
+    font-weight: 700;
+    src: url('../polices/LiberationSans-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cardo';
+    font-weight: 400;
+    src: url('../polices/Cardo-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cardo';
+    font-weight: 700;
+    src: url('../polices/Cardo-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Comic Relief';
+    font-weight: 400;
+    src: url('../polices/ComicRelief-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Comic Relief';
+    font-weight: 700;
+    src: url('../polices/ComicRelief-Bold.ttf') format('truetype');
+}
+
+/* ----- Zones de texte du canevas ----- */
+.canevas-feuille {
+    container-type: inline-size;
+    background-color: var(--blanc);
+}
+
+.rect-texte {
+    position: absolute;
+    padding: 0;
+    line-height: 1.25;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    transform-origin: 50% 50%;
+    border: 1px dashed rgba(14, 124, 134, 0.55);
+    background: rgba(255, 255, 255, 0.25);
+    cursor: move;
+    min-height: 1.25em;
+}
+
+.texte-contenu:empty::before {
+    content: 'Écris ici';
+    color: var(--gris);
+    font-family: sans-serif;
+    font-size: 0.6em;
+    font-style: normal;
+    font-weight: 400;
+    text-shadow: none;
+}
+
+.rect-texte.selection {
+    border-color: var(--teal);
+}
+
+.texte-contenu {
+    display: block;
+    min-height: 1.25em;
+    outline: none;
+}
+
+.texte-contenu[contenteditable] {
+    cursor: text;
+    user-select: text;
+}
+
+.poignee-texte {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: var(--blanc);
+    font-size: 0;
+}
+
+.texte-croix {
+    position: absolute;
+    top: 2px;
+    left: 12px;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(29, 43, 46, 0.78);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.poignee-texte-w {
+    top: calc(50% - 7px);
+    left: -8px;
+    cursor: ew-resize;
+}
+
+.poignee-texte-e {
+    top: calc(50% - 7px);
+    right: -8px;
+    cursor: ew-resize;
+}
+
+.poignee-texte-rot {
+    top: calc(50% - 15px);
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-color: var(--blanc);
+    background: var(--teal);
+    cursor: grab;
+    z-index: 2;
+}
+
+.poignee-texte-rot::after {
+    content: '↻';
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    font-size: 20px;
+    line-height: 26px;
+    text-align: center;
+}
+
+.texte-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    background: var(--sable);
+}
+
+.texte-barre[hidden] {
+    display: none;
+}
+
+.texte-bouton {
+    min-width: 2rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    color: var(--texte);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.texte-bouton.actif {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+}
+
+.texte-gras {
+    font-weight: 700;
+}
+
+.texte-italique {
+    font-style: italic;
+}
+
+.texte-police,
+.texte-nombre {
+    padding: 0.3rem 0.4rem;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.texte-nombre {
+    width: 4.2rem;
+}
+
+.texte-couleur {
+    width: 2.2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    cursor: pointer;
+}
+
+/* ----- Panneaux d'arrière-plan ----- */
+.fond-details {
+    max-width: 680px;
+    margin-bottom: 1rem;
+}
+
+.fond-details > summary {
+    cursor: pointer;
+    color: var(--teal-fonce);
+    font-weight: 600;
+}
+
+.fond-panneau {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+}
+
+.fond-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.fond-titre {
+    flex-basis: 100%;
+    color: var(--gris);
+    font-size: 0.8rem;
+}
+
+.fond-choix {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid var(--bord);
+    border-radius: 8px;
+    background-color: var(--blanc);
+    cursor: pointer;
+}
+
+.fond-choix.actif {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px var(--teal);
+}
+
+.fond-herite {
+    width: auto;
+    padding: 0 0.7rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--texte);
+}
+
+.fond-photo {
+    background-size: cover;
+    background-position: center;
+}
+
+.fond-couleur-libre {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid var(--bord);
+    border-radius: 8px;
+    background: var(--blanc);
+    cursor: pointer;
+}
+
+.fond-vide {
+    color: var(--gris);
+    font-size: 0.85rem;
+}
+
+/* ----- Texte en arc de cercle ----- */
+.rect-texte.courbe .texte-contenu {
+    color: transparent;
+    text-shadow: none;
+    white-space: nowrap;
+}
+
+.rect-texte.courbe .texte-contenu:empty::before {
+    content: none;
+}
+
+.texte-arc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.texte-arc text {
+    fill: currentColor;
+    text-shadow: none;
+    pointer-events: auto;
+    white-space: pre;
+}
+
+.texte-arc text.ombre {
+    fill: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.texte-courbe {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+}
+
+.texte-courbe input {
+    width: 7rem;
+}

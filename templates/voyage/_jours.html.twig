@@ -1,0 +1,40 @@
+{% for jour in jours %}
+    <section class="jour" id="jour-{{ jour.date|date('Y-m-d') }}">
+        <h2>
+            {% if jour.numero %}Jour {{ jour.numero }} · {% endif %}{{ jour.libelle }}
+            <span class="compte">{{ jour.photos|length }} photo{{ jour.photos|length > 1 ? 's' : '' }}</span>
+        </h2>
+        {% if not jour.numero %}
+            <p class="hors">En dehors des dates du voyage</p>
+        {% endif %}
+        <div class="grille">
+            {% for photo in jour.photos %}
+                <figure class="vignette">
+                    <div class="vignette-cadre">
+                        <a href="{{ path('photo', {code: voyage.code, id: photo.id, taille: 'o'}) }}" target="_blank" rel="noopener">
+                            <img src="{{ path('photo', {code: voyage.code, id: photo.id, taille: 'm'}) }}" alt="Photo du {{ jour.libelle }}" loading="lazy">
+                        </a>
+                        {% if photo.auteur %}
+                            <figcaption>{{ photo.auteur }}</figcaption>
+                        {% endif %}
+                        {% if supprimable|default(false) %}
+                            <form class="croix-forme" method="post" action="{{ path('photo_supprimer', {codeGestion: voyage.codeGestion, id: photo.id}) }}" data-confirmer="Supprimer cette photo ?">
+                                <button type="submit" class="croix" aria-label="Supprimer la photo">×</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    {% if photo.prisLe %}
+                        <p class="vignette-date">
+                            {{ photo.prisLe|date('d/m/Y H:i') }}
+                            {% if photo.dateSource == 'exif' %}<span>prise de vue</span>
+                            {% elseif photo.dateSource == 'fichier' %}<span>date du fichier</span>
+                            {% elseif photo.dateSource == 'envoi' %}<span>date d'envoi</span>{% endif %}
+                        </p>
+                    {% endif %}
+                </figure>
+            {% endfor %}
+        </div>
+    </section>
+{% else %}
+    <p class="vide">Aucune photo pour l'instant.</p>
+{% endfor %}

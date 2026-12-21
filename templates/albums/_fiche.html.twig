@@ -1,0 +1,45 @@
+<section class="carte fiche-voyage">
+    <div class="fiche-entete">
+        {% if fiche.carte %}
+            <img class="fiche-carte" src="{{ path('carte_couverture', {code: fiche.voyage.code}) }}" alt="" width="96" height="96" loading="lazy">
+        {% endif %}
+        <div>
+            <h2>{{ fiche.voyage.nom }}</h2>
+            <p class="dates">{% if fiche.voyage.lieuNom %}{{ fiche.voyage.lieuNom }} · {% endif %}Du {{ fiche.voyage.dateDebut|date('d/m/Y') }} au {{ fiche.voyage.dateFin|date('d/m/Y') }} · {{ fiche.voyage.photos|length }} photo{{ fiche.voyage.photos|length > 1 ? 's' : '' }}</p>
+        </div>
+    </div>
+
+    <ul class="liste-albums">
+        {% for album in fiche.albums %}
+            <li>
+                <div class="album-infos">
+                    <strong>{{ album.nom }}</strong>
+                    <span class="album-detail">{% if album.mode == 'canevas' %}Pages composées à la main · {{ fiche.pages[album.id] }} page{{ fiche.pages[album.id] > 1 ? 's' : '' }}{% else %}Mise en page automatique{% endif %} · créé le {{ album.createdAt|date('d/m/Y') }}</span>
+                </div>
+                <div class="album-actions">
+                    <a class="bouton bouton-petit" href="{{ path('album_ouvrir', {codeGestion: fiche.voyage.codeGestion, id: album.id}) }}">Ouvrir</a>
+                    {% if complet|default(false) %}
+                        <form method="post" action="{{ path('album_copier_id', {codeGestion: fiche.voyage.codeGestion, id: album.id}) }}">
+                            <button type="submit" class="bouton bouton-petit bouton-clair">Copier</button>
+                        </form>
+                        {% if fiche.albums|length > 1 %}
+                            <form method="post" action="{{ path('album_supprimer', {codeGestion: fiche.voyage.codeGestion, id: album.id}) }}" data-confirmer="Supprimer cet album ?">
+                                <button type="submit" class="bouton-discret bouton-danger">Supprimer</button>
+                            </form>
+                        {% endif %}
+                    {% endif %}
+                </div>
+                {% if complet|default(false) %}
+                    <form class="album-renommer" method="post" action="{{ path('album_renommer', {codeGestion: fiche.voyage.codeGestion, id: album.id}) }}">
+                        <input type="text" name="nom" value="{{ album.nom }}" maxlength="60" placeholder="Nom de l'album, par exemple : Version famille" aria-label="Nom de l'album">
+                        <button type="submit" class="bouton-discret">Renommer</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if not (complet|default(false)) %}
+        <p><a class="lien-retour" href="{{ path('albums_voyage', {codeGestion: fiche.voyage.codeGestion}) }}">Gérer les albums de ce voyage</a> · <a class="lien-retour" href="{{ path('gestion', {codeGestion: fiche.voyage.codeGestion}) }}">Ouvrir le voyage</a></p>
+    {% endif %}
+</section>

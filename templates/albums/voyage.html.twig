@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes albums · {{ fiche.voyage.nom }}{% endblock %}
+{% block lien_logo %}{{ path('gestion', {codeGestion: fiche.voyage.codeGestion}) }}{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('erreur') %}
+        <p class="message-erreur">{{ message }}</p>
+    {% endfor %}
+
+    <p><a class="lien-retour" href="{{ path('gestion', {codeGestion: fiche.voyage.codeGestion}) }}">← Retour au voyage</a></p>
+
+    {% include 'albums/fiche.html.twig' with {fiche: fiche, complet: true} %}
+{% endblock %}

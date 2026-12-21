@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Composer mes pages · {{ voyage.nom }}{% endblock %}
+{% block lien_logo %}{{ path('gestion', {codeGestion: voyage.codeGestion}) }}{% endblock %}
+
+{% block body %}
+    <div class="outils-livre">
+        <a class="lien-retour" href="{{ path('livre_choix', {codeGestion: voyage.codeGestion}) }}">← Retour</a>
+        <a class="bouton bouton-petit" href="{{ path('livre_pdf', {codeGestion: voyage.codeGestion, m: album.nom}) }}" target="_blank" rel="noopener">Télécharger en PDF</a>
+        <button type="button" class="bouton bouton-petit bouton-clair" data-copie data-url="{{ path('album_copier', {codeGestion: voyage.codeGestion}) }}">Enregistrer une copie</button>
+        <p class="aide-livre">Tire un rectangle sur une page pour le dessiner, déplace-le ou agrandis-le avec ses coins. Pour y mettre une photo, glisse-la depuis la liste en bas, ou touche la photo puis le rectangle. La couverture, avec la carte et le titre, est ajoutée automatiquement avant tes pages. « Enregistrer une copie » crée un nouvel album identique que tu pourras modifier à part. Le bouton « + Texte » ajoute une zone de texte : double-clique dessus pour écrire, déplace-la, tourne-la avec la poignée du haut. Tout s'enregistre tout seul.</p>
+        <p class="etat" data-livre-etat aria-live="polite"></p>
+    </div>
+
+    <div class="maquettes" data-maquettes data-url-base="{{ path('canevas', {codeGestion: voyage.codeGestion}) }}" data-url-supprimer="{{ path('canevas_maquette_supprimer', {codeGestion: voyage.codeGestion}) }}">
+        <label for="maquette-choix">Album :</label>
+        <select id="maquette-choix" data-maquette-choix>
+            {% for autre in albums %}
+                <option value="{{ autre.nom }}"{% if autre.id == album.id %} selected{% endif %}>{{ autre.nom }}</option>
+            {% endfor %}
+        </select>
+        <a class="lien-retour" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Mes albums</a>
+        {% if albums|length > 1 %}
+            <button type="button" class="bouton-discret bouton-danger" data-maquette-supprimer>Supprimer cet album</button>
+        {% endif %}
+    </div>
+
+    <details class="fond-details" open>
+        <summary>Arrière-plan de l'album</summary>
+        <div data-fond-album
+             data-url="{{ path('album_fond', {codeGestion: voyage.codeGestion, m: album.nom}) }}"
+             data-config="{{ fondsConfig|json_encode|e('html_attr') }}"
+             data-photos="{{ adresses|json_encode|e('html_attr') }}"
+             data-fond="{{ album.fond|json_encode|e('html_attr') }}">
+            <p class="aide-livre">Appliqué à toutes les couvertures et pages qui n'ont pas leur propre arrière-plan.</p>
+            <div data-fond-contenu></div>
+            <p class="etat" data-fond-etat aria-live="polite"></p>
+        </div>
+    </details>
+
+    <div class="canevas"
+         data-canevas
+         data-fonds="{{ fondsConfig|json_encode|e('html_attr') }}"
+         data-polices="{{ polices|json_encode|e('html_attr') }}"
+         data-fond-courant="{{ album.fond|json_encode|e('html_attr') }}"
+         data-url-ajouter="{{ path('canevas_ajouter', {codeGestion: voyage.codeGestion}) }}"
+         data-photos="{{ adresses|json_encode|e('html_attr') }}">
+
+        <div class="canevas-pages">
+            {% for page in pages %}
+                <section class="canevas-bloc"
+                         data-canevas-page
+                         data-url="{{ path('canevas_page', {codeGestion: voyage.codeGestion, id: page.id}) }}"
+                         data-url-supprimer="{{ path('canevas_supprimer', {codeGestion: voyage.codeGestion, id: page.id}) }}"
+                         data-url-deplacer="{{ path('canevas_deplacer', {codeGestion: voyage.codeGestion, id: page.id}) }}"
+                         data-blocs="{{ page.blocs|json_encode|e('html_attr') }}"
+                         data-textes="{{ page.textes|json_encode|e('html_attr') }}"
+                         data-fond="{{ page.fond|json_encode|e('html_attr') }}">
+                    <header class="canevas-outils">
+                        <strong>Page {{ loop.index }}</strong>
+                        <button type="button" class="bouton bouton-petit" data-action="rectangle">+ Rectangle</button>
+                        <button type="button" class="bouton bouton-petit" data-action="texte">+ Texte</button>
+                        <select data-action="modele" aria-label="Modèle de page"></select>
+                        {% if not loop.first %}<button type="button" class="bouton-discret" data-action="monter" title="Monter la page">↑</button>{% endif %}
+                        {% if not loop.last %}<button type="button" class="bouton-discret" data-action="descendre" title="Descendre la page">↓</button>{% endif %}
+                        <button type="button" class="bouton-discret bouton-danger" data-action="supprimer">Supprimer la page</button>
+                    </header>
+                    <details class="fond-details">
+                        <summary>Arrière-plan de cette page</summary>
+                        <div data-fond-page></div>
+                    </details>
+                    <div class="canevas-feuille" data-feuille></div>
+                </section>
+            {% endfor %}
+        </div>
+
+        <p><button type="button" class="bouton" data-ajouter-page>+ Ajouter une page</button></p>
+
+        <aside class="canevas-photos" data-plateau>
+            {% for jour in jours %}
+                <div class="canevas-jour">
+                    <span class="canevas-jour-nom">{{ jour.libelle }}</span>
+                    <div class="canevas-vignettes">
+                        {% for photo in jour.photos %}
+                            <button type="button" class="canevas-vignette" draggable="true" data-photo="{{ photo.id }}" title="Glisse cette photo dans un rectangle">
+                                <img src="{{ path('photo', {code: voyage.code, id: photo.id, taille: 'm'}) }}" alt="" draggable="false">
+                                <span class="canevas-vignette-compte" hidden></span>
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </aside>
+    </div>
+{% endblock %}

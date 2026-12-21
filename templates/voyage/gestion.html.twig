@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ voyage.nom }} · MesVacances{% endblock %}
+{% block lien_logo %}{{ path('gestion', {codeGestion: voyage.codeGestion}) }}{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('info') %}
+        <p class="message-info">{{ message }}</p>
+    {% endfor %}
+    {% for message in app.flashes('erreur') %}
+        <p class="message-erreur">{{ message }}</p>
+    {% endfor %}
+
+    <section class="titre-voyage">
+        <h1>{{ voyage.nom }}</h1>
+        <p class="dates">Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }} · {{ voyage.photos|length }} photo{{ voyage.photos|length > 1 ? 's' : '' }}</p>
+        {% if voyage.lieuNom %}
+            <p class="dates">Destination : {{ voyage.lieuNom }}</p>
+        {% endif %}
+    </section>
+
+    {% if carteStatique %}
+        <section class="carte carte-destination">
+            <img src="{{ path('carte_couverture', {code: voyage.code}) }}" alt="Carte de la destination : {{ voyage.lieuNom }}">
+        </section>
+    {% endif %}
+
+    <section class="carte partage">
+        <div class="partage-texte">
+            <h2>Partage avec les voyageurs</h2>
+            <p>Envoie ce lien, ou fais scanner le QR code : chacun dépose ses photos depuis son téléphone.</p>
+            <div class="copie">
+                <input type="text" readonly value="{{ urlInvite }}" data-copie-source="invite">
+                <button type="button" class="bouton bouton-petit" data-copier="invite">Copier</button>
+            </div>
+            {% set message = 'Rejoins mon voyage « ' ~ voyage.nom ~ ' » sur MesVacances et dépose tes photos : ' ~ urlInvite %}
+            <div class="partager">
+                <a class="bouton-partage bouton-whatsapp" href="https://wa.me/?text={{ message|url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="bouton-partage bouton-sms" href="sms:?&amp;body={{ message|url_encode }}">SMS</a>
+                <a class="bouton-partage bouton-mail" href="mailto:?subject={{ ('Mon voyage ' ~ voyage.nom ~ ' sur MesVacances')|url_encode }}&amp;body={{ message|url_encode }}">E-mail</a>
+            </div>
+        </div>
+        <img class="qr" src="{{ path('qr', {code: voyage.code}) }}" alt="QR code du voyage" width="160" height="160">
+    </section>
+
+    <section class="carte">
+        <h2>Ajouter mes photos</h2>
+        {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+    </section>
+
+    <section class="carte">
+        <h2>Livre souvenir</h2>
+        {% if voyage.photos|length > 0 or carteStatique %}
+            <p>Couverture avec la carte du parcours, une page par jour, textes modifiables, export en PDF.</p>
+            <a class="bouton" href="{{ path('livre_choix', {codeGestion: voyage.codeGestion}) }}">Créer le livre</a>
+            <p><a class="lien-retour" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Mes albums de ce voyage</a></p>
+        {% else %}
+            <p>Le livre se crée à partir des photos du voyage : ajoute d'abord quelques photos.</p>
+        {% endif %}
+    </section>
+
+    {% include 'voyage/_frise.html.twig' with {jours: jours} %}
+    {% include 'voyage/_carte.html.twig' with {points: points, sansLieu: sansLieu} %}
+    {% include 'voyage/_jours.html.twig' with {voyage: voyage, jours: jours, supprimable: true} %}
+
+    <section class="carte lien-gestion">
+        <h2>Ton lien de gestion</h2>
+        <p>Garde-le précieusement : c'est le seul moyen de revenir sur cette page pour gérer ton voyage. Ne le partage pas.</p>
+        <div class="copie">
+            <input type="text" readonly value="{{ urlGestion }}" data-copie-source="gestion">
+            <button type="button" class="bouton bouton-petit" data-copier="gestion">Copier</button>
+        </div>
+    </section>
+{% endblock %}

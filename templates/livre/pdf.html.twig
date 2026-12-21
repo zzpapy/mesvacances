@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{{ titre }}</title>
+    <style>{{ css|raw }}</style>
+</head>
+<body>
+    {% if fond %}
+        <div class="fond-page"><img src="{{ fond }}" width="794" height="794" alt=""></div>
+    {% endif %}
+    <table class="page">
+        {% if couverture %}
+            <tr>
+                <td class="cadre-image" height="{{ (118 * 72 / 25.4)|round }}">
+                    <img src="{{ couverture.src }}" width="{{ couverture.largeur }}" height="{{ couverture.hauteur }}" alt="">
+                </td>
+            </tr>
+        {% endif %}
+        <tr>
+            <td class="couverture-titre">
+                <h1>{{ titre }}</h1>
+                {% if sousTitre %}<p class="couverture-sous-titre">{{ sousTitre }}</p>{% endif %}
+                <p class="couverture-dates">{{ dates }}</p>
+            </td>
+        </tr>
+    </table>
+
+    {% for page in pages %}
+        <table class="page page-suivante">
+            <tr>
+                <td class="jour-entete">{{ page.titre }}</td>
+            </tr>
+            {% if page.texte %}
+                <tr><td height="{{ (3 * 72 / 25.4)|round }}"></td></tr>
+                <tr>
+                    <td class="jour-texte" {% if page.hauteurTexte > 0 %}height="{{ (page.hauteurTexte * 72 / 25.4)|round }}"{% endif %}>{{ page.texte|e|nl2br }}</td>
+                </tr>
+            {% endif %}
+            {% if page.photo %}
+                <tr><td height="{{ (3 * 72 / 25.4)|round }}"></td></tr>
+                <tr>
+                    <td class="cadre-image" height="{{ (page.zonePhoto * 72 / 25.4)|round }}">
+                        <img src="{{ page.photo.src }}" width="{{ page.photo.largeur }}" height="{{ page.photo.hauteur }}" alt="">
+                    </td>
+                </tr>
+            {% endif %}
+        </table>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MesVacances · Les photos de vos vacances, jour après jour{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Vos vacances, en livre souvenir</h1>
+        <p>Crée ton voyage et partage le lien : chacun dépose ses photos au fil des jours, elles se rangent toutes seules jour par jour. Au retour, MesVacances en fera un livre avec la carte du parcours.</p>
+    </section>
+
+    <section class="carte">
+        <h2>Créer un voyage</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.lieuNom) }}
+            <ul class="suggestions" data-lieu-suggestions hidden></ul>
+            {{ form_widget(form.lieuLat) }}
+            {{ form_widget(form.lieuLng) }}
+            <div class="deux">
+                {{ form_row(form.dateDebut) }}
+                {{ form_row(form.dateFin) }}
+            </div>
+            {{ form_row(form.email) }}
+            <button type="submit" class="bouton">Créer le voyage</button>
+        {{ form_end(form) }}
+    </section>
+{% endblock %}

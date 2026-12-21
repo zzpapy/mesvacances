@@ -1,0 +1,9 @@
+{% if points|length > 0 %}
+    <section class="carte">
+        <h2>Parcours</h2>
+        <div class="carte-map" data-carte data-points="{{ points|json_encode|e('html_attr') }}"></div>
+        {% if sansLieu > 0 %}
+            <p class="note">{{ sansLieu }} photo{{ sansLieu > 1 ? 's' : '' }} sans lieu, absente{{ sansLieu > 1 ? 's' : '' }} de la carte.</p>
+        {% endif %}
+    </section>
+{% endif %}

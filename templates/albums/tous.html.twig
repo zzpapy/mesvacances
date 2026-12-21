@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes albums · MesVacances{% endblock %}
+
+{% block body %}
+    <section class="titre-voyage">
+        <h1>Mes albums</h1>
+        <p class="dates">Tous les voyages, avec leurs albums.</p>
+    </section>
+
+    {% for fiche in fiches %}
+        {% include 'albums/fiche.html.twig' with {fiche: fiche, complet: false} %}
+    {% else %}
+        <section class="carte">
+            <p>Aucun voyage pour l'instant.</p>
+            <a class="bouton" href="{{ path('accueil') }}">Créer un voyage</a>
+        </section>
+    {% endfor %}
+{% endblock %}

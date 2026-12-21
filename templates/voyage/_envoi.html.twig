@@ -1,0 +1,15 @@
+<form class="envoi" data-envoi data-url="{{ path('envoi', {code: voyage.code}) }}" novalidate>
+    <label for="envoi-auteur">Ton prénom</label>
+    <input type="text" id="envoi-auteur" name="auteur" maxlength="60" placeholder="Ex. : Julie" autocomplete="given-name" data-auteur>
+
+    <label class="bouton" for="envoi-fichiers">Ajouter des photos</label>
+    <input type="file" id="envoi-fichiers" name="photos" accept="image/jpeg,image/png,image/webp" multiple hidden data-fichiers>
+
+    <label class="case">
+        <input type="checkbox" checked data-lieu>
+        <span>Noter le lieu où j'envoie mes photos (pour la carte du voyage)</span>
+    </label>
+
+    <div class="barre" hidden data-barre><span class="barre-interieur" data-barre-interieur></span></div>
+    <p class="etat" data-etat aria-live="polite"></p>
+</form>

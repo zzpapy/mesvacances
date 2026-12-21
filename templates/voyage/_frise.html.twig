@@ -1,0 +1,11 @@
+{% if jours|length > 0 %}
+    <nav class="frise" aria-label="Frise du voyage">
+        {% for jour in jours %}
+            <a class="frise-jour" href="#jour-{{ jour.date|date('Y-m-d') }}">
+                <span class="frise-numero">{{ jour.numero ? ('J' ~ jour.numero) : '·' }}</span>
+                <span class="frise-date">{{ jour.date|date('d/m') }}</span>
+                <span class="frise-compte">{{ jour.photos|length }}</span>
+            </a>
+        {% endfor %}
+    </nav>
+{% endif %}

@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livre · {{ voyage.nom }}{% endblock %}
+{% block lien_logo %}{{ path('gestion', {codeGestion: voyage.codeGestion}) }}{% endblock %}
+
+{% block body %}
+    <div class="outils-livre">
+        <a class="lien-retour" href="{{ path('gestion', {codeGestion: voyage.codeGestion}) }}">← Retour au voyage</a>
+        <a class="lien-retour" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Mes albums</a>
+        <p class="nom-album">Album : <strong>{{ album.nom }}</strong></p>
+        <a class="bouton bouton-petit" href="{{ path('livre_pdf', {codeGestion: voyage.codeGestion, m: album.nom}) }}" target="_blank" rel="noopener">Télécharger en PDF</a>
+        <button type="button" class="bouton bouton-petit bouton-clair" data-copie data-url="{{ path('album_copier', {codeGestion: voyage.codeGestion}) }}">Enregistrer une copie</button>
+        <p class="aide-livre">Écris directement dans le livre : le titre, le sous-titre et le texte de chaque jour s'enregistrent tout seuls. « Télécharger en PDF » ouvre le livre en PDF dans un nouvel onglet.</p>
+        <p class="etat" data-livre-etat aria-live="polite"></p>
+    </div>
+
+    <details class="fond-details">
+        <summary>Arrière-plan de l'album</summary>
+        <div data-fond-album data-cible=".page-livre"
+             data-url="{{ path('album_fond', {codeGestion: voyage.codeGestion, m: album.nom}) }}"
+             data-config="{{ fondsConfig|json_encode|e('html_attr') }}"
+             data-photos="{{ photosFond|json_encode|e('html_attr') }}"
+             data-fond="{{ album.fond|json_encode|e('html_attr') }}">
+            <div data-fond-contenu></div>
+            <p class="etat" data-fond-etat aria-live="polite"></p>
+        </div>
+    </details>
+
+    <div class="livre" data-livre data-url-titre="{{ path('livre_titre', {codeGestion: voyage.codeGestion}) }}" data-url-jour="{{ path('livre_jour', {codeGestion: voyage.codeGestion}) }}">
+
+        <section class="page-livre couverture">
+            {% if carteStatique %}
+                <img class="couverture-photo" src="{{ path('carte_couverture', {code: voyage.code}) }}" alt="Carte de la destination">
+            {% elseif points|length > 0 %}
+                <div class="couverture-carte" data-carte data-points="{{ points|json_encode|e('html_attr') }}"></div>
+            {% elseif premiere %}
+                <img class="couverture-photo" src="{{ path('photo', {code: voyage.code, id: premiere.id, taille: 'o'}) }}" alt="">
+            {% endif %}
+            <div class="couverture-titre">
+                <input type="text" class="livre-titre" data-livre-titre value="{{ album.titre ?: voyage.nom }}" maxlength="120" placeholder="Titre du livre">
+                <input type="text" class="livre-sous-titre" data-livre-sous-titre value="{{ album.sousTitre ?: voyage.lieuNom }}" maxlength="160" placeholder="Sous-titre, par exemple : Été 2027">
+                <p class="livre-dates">Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }}</p>
+            </div>
+        </section>
+
+        {% for jour in jours %}
+            {% set cle = jour.date|date('Y-m-d') %}
+            {% for page in jour.photos|batch(1) %}
+                <section class="page-livre page-jour">
+                    <header class="page-jour-entete">
+                        <h2>{% if jour.numero %}Jour {{ jour.numero }} · {% endif %}{{ jour.libelle }}{% if not loop.first %} (suite){% endif %}</h2>
+                    </header>
+                    {% if loop.first %}
+                        <div class="texte-jour" contenteditable="true" data-texte-jour="{{ cle }}" data-placeholder="Raconte cette journée…">{{ textes[cle]|default('') }}</div>
+                    {% endif %}
+                    <div class="photos-page photos-{{ page|length }}">
+                        {% for photo in page %}
+                            <div class="photo-livre">
+                                <img src="{{ path('photo', {code: voyage.code, id: photo.id, taille: 'o'}) }}" alt="" loading="lazy">
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+        {% endfor %}
+    </div>
+{% endblock %}

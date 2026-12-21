@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ voyage.nom }} · MesVacances{% endblock %}
+
+{% block body %}
+    <section class="titre-voyage">
+        <h1>{{ voyage.nom }}</h1>
+        <p class="dates">Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }} · {{ voyage.photos|length }} photo{{ voyage.photos|length > 1 ? 's' : '' }}</p>
+    </section>
+
+    <section class="carte">
+        <h2>Dépose tes photos du voyage</h2>
+        {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+    </section>
+
+    {% include 'voyage/_frise.html.twig' with {jours: jours} %}
+    {% include 'voyage/_carte.html.twig' with {points: points, sansLieu: sansLieu} %}
+    {% include 'voyage/_jours.html.twig' with {voyage: voyage, jours: jours} %}
+{% endblock %}

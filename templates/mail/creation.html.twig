@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<body>
+    <h1>Ton voyage « {{ voyage.nom }} » est créé</h1>
+    <p>Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }}.</p>
+
+    <h2>Ton lien de gestion</h2>
+    <p>Garde-le pour toi : il te permet de gérer les photos et de créer le livre.</p>
+    <p><a href="{{ urlGestion }}">{{ urlGestion }}</a></p>
+
+    <h2>Le lien à partager aux voyageurs</h2>
+    <p>Chacun dépose ses photos depuis son téléphone avec ce lien.</p>
+    <p><a href="{{ urlInvite }}">{{ urlInvite }}</a></p>
+
+    <h2>Le QR code du voyage</h2>
+    <p>Fais-le scanner pour ouvrir directement la page de dépôt des photos.</p>
+    <p><img src="cid:qr" alt="QR code du voyage" width="200" height="200"></p>
+</body>
+</html>
