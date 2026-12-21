@@ -18,6 +18,7 @@ use Endroid\QrCode\Writer\SvgWriter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,6 +28,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class VoyageController extends AbstractController
 {
+    public const COOKIE_GESTION = 'mv_gestion';
+    public const COOKIE_INVITE = 'mv_invite';
+
     public function __construct(
         private readonly VoyageRepository $voyages,
         #[Autowire('%kernel.debug%')]
@@ -48,7 +52,7 @@ class VoyageController extends AbstractController
             }
         }
 
-        return $this->render('voyage/gestion.html.twig', [
+        $reponse = $this->render('voyage/gestion.html.twig', [
             'voyage' => $voyage,
             'jours' => $liste,
             'points' => $jours->lieux($liste),
@@ -59,6 +63,9 @@ class VoyageController extends AbstractController
             'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
             'essaiPhotos' => Voyage::ESSAI_PHOTOS,
         ]);
+        $reponse->headers->setCookie($this->cookie(self::COOKIE_GESTION, $voyage->getCodeGestion()));
+
+        return $reponse;
     }
 
     #[Route('/v/{code}', name: 'invite', requirements: ['code' => '[a-f0-9]{16}'])]
@@ -67,12 +74,15 @@ class VoyageController extends AbstractController
         $voyage = $this->voyageDuLien($code);
         $liste = $jours->construire($voyage);
 
-        return $this->render('voyage/invite.html.twig', [
+        $reponse = $this->render('voyage/invite.html.twig', [
             'voyage' => $voyage,
             'jours' => $liste,
             'points' => $jours->lieux($liste),
             'sansLieu' => $jours->sansLieu($liste),
         ]);
+        $reponse->headers->setCookie($this->cookie(self::COOKIE_INVITE, $voyage->getCode()));
+
+        return $reponse;
     }
 
     #[Route('/v/{code}/envoi', name: 'envoi', requirements: ['code' => '[a-f0-9]{16}'], methods: ['POST'])]
@@ -180,6 +190,12 @@ class VoyageController extends AbstractController
         $em->flush();
 
         return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
+    }
+
+    /** Cookie d'un an qui rappelle à cet appareil le dernier voyage ouvert. */
+    private function cookie(string $nom, string $valeur): Cookie
+    {
+        return Cookie::create($nom, $valeur, new \DateTimeImmutable('+1 year'), '/', null, null, true, false, Cookie::SAMESITE_LAX);
     }
 
     private function voyageDeGestion(string $codeGestion): Voyage

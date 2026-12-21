@@ -106,25 +106,7 @@ function initServiceWorker() {
     });
 }
 
-/*
- * Retient le dernier voyage ouvert sur cet appareil : à l'ouverture de l'appli installée,
- * on y revient directement (voir le script en tête de base.html.twig).
- */
-function memoriserVoyage() {
-    const chemin = window.location.pathname;
-    try {
-        if (/^\/gestion\/[a-f0-9]{24}\/?$/.test(chemin)) {
-            window.localStorage.setItem('mv_dernier_voyage', chemin);
-        } else if (/^\/v\/[a-f0-9]{16}\/?$/.test(chemin)) {
-            window.localStorage.setItem('mv_dernier_invite', chemin);
-        }
-    } catch (e) {
-        // Stockage indisponible : l'appli s'ouvrira simplement sur l'accueil.
-    }
-}
-
 function init() {
-    memoriserVoyage();
     initBandeau();
     initServiceWorker();
 }

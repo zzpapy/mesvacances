@@ -7,6 +7,7 @@ namespace App\Controller;
 
 use App\Entity\Voyage;
 use App\Form\VoyageType;
+use App\Repository\VoyageRepository;
 use App\Service\CarteStatique;
 use App\Service\MailVoyage;
 use App\Service\Paiement;
@@ -20,10 +21,26 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class AccueilController extends AbstractController
 {
-    /** Page de présentation : c'est ici qu'on achète MesVacances. */
+    /**
+     * Page de présentation : c'est ici qu'on achète MesVacances.
+     * À l'ouverture de l'appli (adresse tapée ou icône, jamais un clic dans le site),
+     * on renvoie vers le dernier voyage ouvert sur cet appareil, retrouvé en base.
+     */
     #[Route('/', name: 'accueil')]
-    public function accueil(Paiement $paiement): Response
+    public function accueil(Request $request, Paiement $paiement, VoyageRepository $voyages): Response
     {
+        if ('none' === $request->headers->get('Sec-Fetch-Site')) {
+            $codeGestion = (string) $request->cookies->get(VoyageController::COOKIE_GESTION, '');
+            if (1 === preg_match('/^[a-f0-9]{24}$/', $codeGestion) && null !== $voyages->findOneBy(['codeGestion' => $codeGestion])) {
+                return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
+            }
+
+            $code = (string) $request->cookies->get(VoyageController::COOKIE_INVITE, '');
+            if (1 === preg_match('/^[a-f0-9]{16}$/', $code) && null !== $voyages->findOneBy(['code' => $code])) {
+                return $this->redirectToRoute('invite', ['code' => $code]);
+            }
+        }
+
         return $this->render('accueil.html.twig', [
             'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
             'paiementPret' => $paiement->estConfigure(),
