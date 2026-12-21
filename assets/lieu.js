@@ -52,10 +52,24 @@ function lier(champ) {
     const latitude = formulaire.querySelector('[data-lieu-lat]');
     const longitude = formulaire.querySelector('[data-lieu-lng]');
     let minuteur = null;
+    let defile = false;
+
+    // La liste se colle juste sous le champ (et non sous le texte d'aide), pour rester visible avec le clavier.
+    champ.insertAdjacentElement('afterend', liste);
+
+    // Sur téléphone, le clavier cache le bas de l'écran : on remonte le champ en haut pour voir les résultats.
+    const montrer = () => {
+        if (defile) {
+            return;
+        }
+        defile = true;
+        champ.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
 
     const vider = () => {
         liste.replaceChildren();
         liste.hidden = true;
+        defile = false;
     };
 
     const message = (texte) => {
@@ -65,6 +79,7 @@ function lier(champ) {
         item.textContent = texte;
         liste.appendChild(item);
         liste.hidden = false;
+        montrer();
     };
 
     const afficher = (resultats) => {
@@ -90,6 +105,9 @@ function lier(champ) {
             liste.appendChild(item);
         });
         liste.hidden = liste.children.length === 0;
+        if (!liste.hidden) {
+            montrer();
+        }
 
         return !liste.hidden;
     };
