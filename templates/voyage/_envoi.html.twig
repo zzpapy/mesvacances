@@ -2,7 +2,10 @@
     <label for="envoi-auteur">Ton prénom</label>
     <input type="text" id="envoi-auteur" name="auteur" maxlength="60" placeholder="Ex. : Julie" autocomplete="given-name" data-auteur>
 
-    <label class="bouton" for="envoi-fichiers">Ajouter des photos</label>
+    <label class="bouton" for="envoi-camera">Prendre une photo</label>
+    <input type="file" id="envoi-camera" name="photo-appareil" accept="image/*" capture="environment" hidden data-fichiers>
+
+    <label class="bouton bouton-clair" for="envoi-fichiers">Ajouter des photos de la galerie</label>
     <input type="file" id="envoi-fichiers" name="photos" accept="image/jpeg,image/png,image/webp" multiple hidden data-fichiers>
 
     <label class="case">

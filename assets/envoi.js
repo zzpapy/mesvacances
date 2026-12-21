@@ -70,7 +70,7 @@ function lier(formulaire) {
     }
     formulaire._bound = true;
 
-    const champFichiers = formulaire.querySelector('[data-fichiers]');
+    const champsFichiers = Array.from(formulaire.querySelectorAll('[data-fichiers]'));
     const champAuteur = formulaire.querySelector('[data-auteur]');
     const caseLieu = formulaire.querySelector('[data-lieu]');
     const barre = formulaire.querySelector('[data-barre]');
@@ -82,7 +82,7 @@ function lier(formulaire) {
 
     formulaire.addEventListener('submit', (e) => e.preventDefault());
 
-    champFichiers.addEventListener('change', async () => {
+    champsFichiers.forEach((champFichiers) => champFichiers.addEventListener('change', async () => {
         const fichiers = Array.from(champFichiers.files);
         if (fichiers.length === 0) {
             return;
@@ -125,7 +125,7 @@ function lier(formulaire) {
         if (reussies > 0) {
             window.setTimeout(() => window.location.reload(), 3500);
         }
-    });
+    }));
 }
 
 function init() {

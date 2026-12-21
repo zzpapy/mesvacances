@@ -17,10 +17,10 @@
             {% if voyage.essaiTermine %}
                 <p>Ton essai gratuit est terminé : l'ajout de photos est fermé. Passe à la version complète pour continuer et créer ton livre.</p>
             {% else %}
-                <p>Il te reste {{ voyage.essaiJoursRestants }} jour{{ voyage.essaiJoursRestants > 1 ? 's' : '' }} et {{ voyage.essaiPhotosRestantes }} photo{{ voyage.essaiPhotosRestantes > 1 ? 's' : '' }} sur {{ essaiPhotos }}. Le livre souvenir et les albums sont réservés à la version complète.</p>
+                <p>Il te reste {{ voyage.essaiJoursRestants }} jour{{ voyage.essaiJoursRestants > 1 ? 's' : '' }} et {{ voyage.essaiPhotosRestantes }} photo{{ voyage.essaiPhotosRestantes > 1 ? 's' : '' }} sur {{ essaiPhotos }}. Une fois l'app achetée, tu as accès à l'album de vacances.</p>
             {% endif %}
             <form method="post" action="{{ path('acheter_voyage', {codeGestion: voyage.codeGestion}) }}">
-                <button type="submit" class="bouton bouton-acheter">Passer à la version complète · {{ prix }} €</button>
+                <button type="submit" class="bouton bouton-acheter">Passer à la version complète&nbsp;·&nbsp;{{ prix }}&nbsp;€</button>
             </form>
             <p class="presentation-note">Tes photos sont conservées. Paiement unique, sans abonnement.</p>
         </section>
@@ -68,9 +68,9 @@
     </section>
 
     <section class="carte">
-        <h2>Livre souvenir</h2>
+        <h2>Album de vacances</h2>
         {% if voyage.essai %}
-            <p>Le livre souvenir (couverture avec la carte, une page par jour, textes, export en PDF) et les albums sont réservés à la version complète.</p>
+            <p>Une fois l'app achetée, tu as accès à l'album de vacances : couverture avec la carte, une page par jour, textes, export en PDF.</p>
         {% elseif voyage.photos|length > 0 or carteStatique %}
             <p>Couverture avec la carte du parcours, une page par jour, textes modifiables, export en PDF.</p>
             <a class="bouton" href="{{ path('livre_choix', {codeGestion: voyage.codeGestion}) }}">Créer le livre</a>
