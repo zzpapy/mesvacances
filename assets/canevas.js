@@ -213,7 +213,7 @@ function initCanevas(racine) {
             } else {
                 const vide = document.createElement('span');
                 vide.className = 'rect-vide';
-                vide.textContent = 'Glisse une photo ici';
+                vide.textContent = 'Touche une photo, puis ce cadre';
                 rect.appendChild(vide);
             }
 
