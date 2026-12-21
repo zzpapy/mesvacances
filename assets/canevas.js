@@ -79,6 +79,8 @@ function initCanevas(racine) {
     }
     const pages = [];
     let photoChoisie = null;
+    const SEUIL_DEPLACEMENT_PX = 8;
+    let departEcran = { x: 0, y: 0 };
     let enEcriture = null; // zone de texte en cours d'écriture (un texte courbé s'affiche alors à plat)
     let modeTexte = null; // page dont le bouton « + Texte » attend qu'on trace la zone de texte
 
@@ -730,6 +732,7 @@ function initCanevas(racine) {
             }
 
             feuille.setPointerCapture(e.pointerId);
+            departEcran = { x: e.clientX, y: e.clientY };
             if (modeTexte === page && !zoneTexte) {
                 // « + Texte » est armé : on trace la zone de texte comme un rectangle.
                 geste = { type: 'trace', texte: true, depart: { px, py }, bouge: false, apercu: null };
@@ -790,7 +793,8 @@ function initCanevas(racine) {
             const { px, py } = pourcent(e);
             const dx = px - geste.depart.px;
             const dy = py - geste.depart.py;
-            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            // Un simple toucher ou clic bouge toujours un peu : en dessous de quelques pixels, c'est un appui et non un déplacement.
+            if (Math.hypot(e.clientX - departEcran.x, e.clientY - departEcran.y) > SEUIL_DEPLACEMENT_PX) {
                 geste.bouge = true;
             }
             if (!geste.bouge) {
