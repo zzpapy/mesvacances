@@ -71,6 +71,14 @@ function lier(formulaire) {
     formulaire._bound = true;
 
     const champsFichiers = Array.from(formulaire.querySelectorAll('[data-fichiers]'));
+    const boutonChoix = formulaire.querySelector('[data-choix-ouvrir]');
+    const choix = formulaire.querySelector('[data-choix]');
+
+    if (boutonChoix && choix) {
+        boutonChoix.addEventListener('click', () => {
+            choix.hidden = !choix.hidden;
+        });
+    }
     const champAuteur = formulaire.querySelector('[data-auteur]');
     const caseLieu = formulaire.querySelector('[data-lieu]');
     const barre = formulaire.querySelector('[data-barre]');
@@ -86,6 +94,10 @@ function lier(formulaire) {
         const fichiers = Array.from(champFichiers.files);
         if (fichiers.length === 0) {
             return;
+        }
+
+        if (choix) {
+            choix.hidden = true;
         }
 
         const auteur = champAuteur.value.trim();
