@@ -1764,3 +1764,29 @@ a.bouton {
 input.invalide {
     border-color: #b3261e;
 }
+
+/* Pages légales et pied de page */
+.legal .carte {
+    margin-bottom: 1rem;
+}
+
+.legal h2 {
+    margin-top: 0;
+}
+
+.legal ul {
+    padding-left: 1.2rem;
+}
+
+.pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    padding: 1.5rem 1rem 2rem;
+    font-size: 0.85rem;
+}
+
+.pied a {
+    color: var(--gris);
+}

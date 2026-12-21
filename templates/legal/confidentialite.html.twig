@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confidentialité · MesVacances{% endblock %}
+
+{% block body %}
+    <article class="legal">
+        <h1>Politique de confidentialité</h1>
+
+        <section class="carte">
+            <h2>Responsable du traitement</h2>
+            <p>Pace Gregory (PaceWeb), 14 rue de la Klebsau, 67100 Strasbourg, <a href="mailto:pace.gregory@orange.fr">pace.gregory@orange.fr</a>.</p>
+        </section>
+
+        <section class="carte">
+            <h2>Données collectées</h2>
+            <ul>
+                <li><strong>Compte organisateur</strong> : adresse e-mail et mot de passe. Le mot de passe est conservé sous forme chiffrée irréversible, jamais en clair.</li>
+                <li><strong>Voyage</strong> : nom, destination, dates et position de la destination.</li>
+                <li><strong>Photos</strong> : les photos déposées, leur date de prise de vue, le prénom indiqué par la personne qui les dépose et, si la case est cochée, le lieu d'envoi.</li>
+                <li><strong>Paiement</strong> : traité par Stripe. Le vendeur ne reçoit ni ne conserve les numéros de carte.</li>
+            </ul>
+            <p>Les voyageurs invités n'ont pas de compte : aucune adresse e-mail ne leur est demandée.</p>
+        </section>
+
+        <section class="carte">
+            <h2>Pourquoi ces données</h2>
+            <p>Elles servent uniquement à fournir le service : créer le voyage, ranger les photos, composer l'album, gérer l'achat et envoyer l'e-mail contenant les liens du voyage. Le fondement est l'exécution du contrat. Elles ne sont ni vendues ni utilisées pour de la publicité.</p>
+        </section>
+
+        <section class="carte">
+            <h2>Destinataires et sous-traitants</h2>
+            <ul>
+                <li>OVH SAS : hébergement du site et des données.</li>
+                <li>Stripe : paiement en ligne.</li>
+                <li>Brevo : envoi des e-mails du service.</li>
+                <li>OpenStreetMap, Photon et Nominatim : affichage des cartes et recherche de lieu. Votre adresse IP et le lieu recherché leur sont transmis pour répondre.</li>
+            </ul>
+        </section>
+
+        <section class="carte">
+            <h2>Cookies et stockage sur l'appareil</h2>
+            <p>Le site n'utilise ni cookie publicitaire ni outil de mesure d'audience. Seuls des éléments nécessaires au fonctionnement sont déposés :</p>
+            <ul>
+                <li>un cookie de session et un cookie de connexion (un an) qui gardent le compte connecté sur l'appareil ;</li>
+                <li>un cookie qui rappelle à l'appareil d'un invité le dernier voyage ouvert ;</li>
+                <li>dans le stockage de l'appareil : le prénom saisi pour l'envoi de photos et, si vous l'activez, le verrou par empreinte. L'empreinte reste sur votre téléphone et n'est jamais envoyée au site.</li>
+            </ul>
+        </section>
+
+        <section class="carte">
+            <h2>Durée de conservation</h2>
+            <p>Les données du voyage, les photos et le compte sont conservés tant que le compte existe. Vous pouvez demander à tout moment leur suppression.</p>
+        </section>
+
+        <section class="carte">
+            <h2>Vos droits</h2>
+            <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation ou l'opposition au traitement, ainsi que leur portabilité, en écrivant à <a href="mailto:pace.gregory@orange.fr">pace.gregory@orange.fr</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+        </section>
+    </article>
+{% endblock %}

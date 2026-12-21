@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conditions générales de vente · MesVacances{% endblock %}
+
+{% block body %}
+    <article class="legal">
+        <h1>Conditions générales de vente</h1>
+
+        <section class="carte">
+            <h2>1. Vendeur</h2>
+            <p>Pace Gregory, entrepreneur individuel sous le nom commercial PaceWeb, SIRET 802 500 983 00035, 14 rue de la Klebsau, 67100 Strasbourg, <a href="mailto:pace.gregory@orange.fr">pace.gregory@orange.fr</a>. TVA non applicable, article 293 B du CGI.</p>
+        </section>
+
+        <section class="carte">
+            <h2>2. Service proposé</h2>
+            <p>MesVacances permet de créer un voyage, de recevoir les photos de tous les voyageurs par un lien ou un QR code, de les ranger jour par jour sur une carte du parcours, et, avec la version complète, de composer l'album de vacances et de l'exporter en PDF.</p>
+            <p>Un compte organisateur est nécessaire pour créer et retrouver ses voyages. Les voyageurs invités déposent leurs photos sans compte.</p>
+        </section>
+
+        <section class="carte">
+            <h2>3. Essai gratuit</h2>
+            <p>L'essai gratuit dure {{ essaiJours }} jours et accepte {{ essaiPhotos }} photos au maximum. L'album de vacances et les albums sont réservés à la version complète. Les photos de l'essai sont conservées lors du passage à la version complète.</p>
+        </section>
+
+        <section class="carte">
+            <h2>4. Prix</h2>
+            <p>La version complète d'un voyage coûte {{ prix }}&nbsp;€, en paiement unique, sans abonnement. TVA non applicable, article 293 B du CGI : le prix affiché est le prix à payer.</p>
+        </section>
+
+        <section class="carte">
+            <h2>5. Commande et paiement</h2>
+            <p>Le paiement se fait en ligne par carte bancaire, par l'intermédiaire de Stripe. Le vendeur ne voit ni ne conserve les numéros de carte. L'accès à la version complète est activé dès que le paiement est confirmé.</p>
+        </section>
+
+        <section class="carte">
+            <h2>6. Accès au service</h2>
+            <p>Le service est fourni en ligne, sans livraison physique. Il est accessible depuis un navigateur ou l'application installée sur le téléphone. Le vendeur s'efforce de le maintenir disponible mais ne garantit pas une disponibilité continue : des interruptions pour maintenance ou des pannes peuvent survenir.</p>
+        </section>
+
+        <section class="carte">
+            <h2>7. Droit de rétractation</h2>
+            <p>Conformément au Code de la consommation, vous disposez de 14 jours à compter de l'achat pour vous rétracter sans avoir à justifier votre décision. Pour l'exercer, écrivez à <a href="mailto:pace.gregory@orange.fr">pace.gregory@orange.fr</a> en indiquant votre adresse e-mail de compte et le voyage concerné. Le remboursement est effectué par le même moyen de paiement dans un délai de 14 jours après la réception de votre demande.</p>
+        </section>
+
+        <section class="carte">
+            <h2>8. Contenus des utilisateurs</h2>
+            <p>Les photos et textes déposés restent la propriété de leurs auteurs. Chacun est responsable des contenus qu'il dépose et garantit détenir les droits nécessaires, notamment sur les personnes photographiées. L'organisateur du voyage est responsable des contenus déposés par les personnes qu'il invite. Le vendeur peut supprimer un contenu illicite.</p>
+        </section>
+
+        <section class="carte">
+            <h2>9. Responsabilité</h2>
+            <p>Le vendeur ne peut être tenu responsable des dommages indirects, ni de la perte de photos résultant d'une panne ou d'une mauvaise utilisation. Il est conseillé de conserver une copie de ses photos d'origine et de télécharger son album en PDF.</p>
+        </section>
+
+        <section class="carte">
+            <h2>10. Données personnelles</h2>
+            <p>Voir la <a href="{{ path('confidentialite') }}">politique de confidentialité</a>.</p>
+        </section>
+
+        <section class="carte">
+            <h2>11. Droit applicable et litiges</h2>
+            <p>Les présentes conditions sont soumises au droit français. En cas de litige, vous pouvez d'abord écrire au vendeur à l'adresse ci-dessus pour rechercher une solution amiable.</p>
+        </section>
+    </article>
+{% endblock %}

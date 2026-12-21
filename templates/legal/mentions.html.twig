@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales · MesVacances{% endblock %}
+
+{% block body %}
+    <article class="legal">
+        <h1>Mentions légales</h1>
+
+        <section class="carte">
+            <h2>Éditeur du site</h2>
+            <p>Le site MesVacances (mesvacances.paceweb.it) est édité par Pace Gregory, entrepreneur individuel (micro-entreprise), sous le nom commercial PaceWeb.</p>
+            <ul>
+                <li>SIRET : 802 500 983 00035</li>
+                <li>Adresse : 14 rue de la Klebsau, 67100 Strasbourg, France</li>
+                <li>E-mail : <a href="mailto:pace.gregory@orange.fr">pace.gregory@orange.fr</a></li>
+                <li>Directeur de la publication : Gregory Pace</li>
+                <li>TVA non applicable, article 293 B du Code général des impôts.</li>
+            </ul>
+        </section>
+
+        <section class="carte">
+            <h2>Hébergeur</h2>
+            <p>Le site est hébergé par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France (ovhcloud.com).</p>
+        </section>
+
+        <section class="carte">
+            <h2>Propriété intellectuelle</h2>
+            <p>Le site, son code, ses textes et son identité visuelle sont la propriété de Pace Gregory. Toute reproduction sans autorisation écrite est interdite.</p>
+            <p>Les photos et textes déposés dans un voyage restent la propriété de leurs auteurs.</p>
+            <p>Les cartes sont issues d'OpenStreetMap : © contributeurs <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>.</p>
+        </section>
+
+        <section class="carte">
+            <h2>Données personnelles</h2>
+            <p>Le traitement de vos données est décrit dans la <a href="{{ path('confidentialite') }}">politique de confidentialité</a>. Les conditions d'achat figurent dans les <a href="{{ path('cgv') }}">conditions générales de vente</a>.</p>
+        </section>
+    </article>
+{% endblock %}
