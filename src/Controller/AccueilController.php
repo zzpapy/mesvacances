@@ -23,13 +23,14 @@ class AccueilController extends AbstractController
 {
     /**
      * Page de présentation : c'est ici qu'on achète MesVacances.
-     * À l'ouverture de l'appli (adresse tapée ou icône, jamais un clic dans le site),
+     * À l'ouverture de l'appli (icône ou adresse tapée : pas de page du site comme origine),
      * on renvoie vers le dernier voyage ouvert sur cet appareil, retrouvé en base.
      */
     #[Route('/', name: 'accueil')]
     public function accueil(Request $request, Paiement $paiement, VoyageRepository $voyages): Response
     {
-        if ('none' === $request->headers->get('Sec-Fetch-Site')) {
+        $hoteReferent = parse_url((string) $request->headers->get('Referer', ''), PHP_URL_HOST);
+        if ($hoteReferent !== $request->getHost()) {
             $codeGestion = (string) $request->cookies->get(VoyageController::COOKIE_GESTION, '');
             if (1 === preg_match('/^[a-f0-9]{24}$/', $codeGestion) && null !== $voyages->findOneBy(['codeGestion' => $codeGestion])) {
                 return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
