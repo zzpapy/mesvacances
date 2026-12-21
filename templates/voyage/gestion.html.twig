@@ -11,6 +11,21 @@
         <p class="message-erreur">{{ message }}</p>
     {% endfor %}
 
+    {% if voyage.essai %}
+        <section class="carte essai">
+            <h2>Essai gratuit</h2>
+            {% if voyage.essaiTermine %}
+                <p>Ton essai gratuit est terminé : l'ajout de photos est fermé. Passe à la version complète pour continuer et créer ton livre.</p>
+            {% else %}
+                <p>Il te reste {{ voyage.essaiJoursRestants }} jour{{ voyage.essaiJoursRestants > 1 ? 's' : '' }} et {{ voyage.essaiPhotosRestantes }} photo{{ voyage.essaiPhotosRestantes > 1 ? 's' : '' }} sur {{ essaiPhotos }}. Le livre souvenir et les albums sont réservés à la version complète.</p>
+            {% endif %}
+            <form method="post" action="{{ path('acheter_voyage', {codeGestion: voyage.codeGestion}) }}">
+                <button type="submit" class="bouton bouton-acheter">Passer à la version complète · {{ prix }} €</button>
+            </form>
+            <p class="presentation-note">Tes photos sont conservées. Paiement unique, sans abonnement.</p>
+        </section>
+    {% endif %}
+
     <section class="titre-voyage">
         <h1>{{ voyage.nom }}</h1>
         <p class="dates">Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }} · {{ voyage.photos|length }} photo{{ voyage.photos|length > 1 ? 's' : '' }}</p>
@@ -45,17 +60,25 @@
 
     <section class="carte">
         <h2>Ajouter mes photos</h2>
-        {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+        {% if voyage.envoiOuvert %}
+            {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+        {% else %}
+            <p>{{ voyage.essaiTermine ? "L'essai gratuit est terminé : l'ajout de photos est fermé." : "La limite de " ~ essaiPhotos ~ " photos de l'essai gratuit est atteinte." }}</p>
+        {% endif %}
     </section>
 
     <section class="carte">
         <h2>Livre souvenir</h2>
-        {% if voyage.photos|length > 0 or carteStatique %}
+        {% if voyage.essai %}
+            <p>Le livre souvenir (couverture avec la carte, une page par jour, textes, export en PDF) et les albums sont réservés à la version complète.</p>
+        {% elseif voyage.photos|length > 0 or carteStatique %}
             <p>Couverture avec la carte du parcours, une page par jour, textes modifiables, export en PDF.</p>
             <a class="bouton" href="{{ path('livre_choix', {codeGestion: voyage.codeGestion}) }}">Créer le livre</a>
-            <p><a class="lien-retour" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Mes albums de ce voyage</a></p>
         {% else %}
             <p>Le livre se crée à partir des photos du voyage : ajoute d'abord quelques photos.</p>
+        {% endif %}
+        {% if not voyage.essai %}
+            <p><a class="bouton bouton-clair" href="{{ path('albums_voyage', {codeGestion: voyage.codeGestion}) }}">Mes albums</a></p>
         {% endif %}
     </section>
 

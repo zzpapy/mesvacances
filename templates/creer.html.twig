@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer ton voyage · MesVacances{% endblock %}
+
+{% block body %}
+    {% for message in app.flashes('erreur') %}
+        <p class="message-erreur">{{ message }}</p>
+    {% endfor %}
+
+    <section class="hero">
+        {% if essai %}
+            <h1>Essai gratuit</h1>
+            <p>Teste MesVacances pendant {{ essaiJours }} jours avec {{ essaiPhotos }} photos au maximum. Le livre et les albums sont réservés à la version complète, que tu pourras prendre plus tard sans perdre tes photos.</p>
+        {% else %}
+            <h1>Merci pour ton achat</h1>
+            <p>Crée maintenant ton voyage : tu recevras par e-mail ton lien de gestion, le lien à partager aux voyageurs et le QR code.</p>
+        {% endif %}
+    </section>
+
+    <section class="carte">
+        <h2>Créer un voyage</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.lieuNom) }}
+            <ul class="suggestions" data-lieu-suggestions hidden></ul>
+            {{ form_widget(form.lieuLat) }}
+            {{ form_widget(form.lieuLng) }}
+            <div class="deux">
+                {{ form_row(form.dateDebut) }}
+                {{ form_row(form.dateFin) }}
+            </div>
+            {{ form_row(form.email) }}
+            <button type="submit" class="bouton">Créer le voyage</button>
+        {{ form_end(form) }}
+    </section>
+{% endblock %}

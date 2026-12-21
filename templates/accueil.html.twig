@@ -3,25 +3,51 @@
 {% block title %}MesVacances · Les photos de vos vacances, jour après jour{% endblock %}
 
 {% block body %}
-    <section class="hero">
+    {% for message in app.flashes('info') %}
+        <p class="message-info">{{ message }}</p>
+    {% endfor %}
+    {% for message in app.flashes('erreur') %}
+        <p class="message-erreur">{{ message }}</p>
+    {% endfor %}
+
+    <section class="presentation">
         <h1>Vos vacances, en livre souvenir</h1>
-        <p>Crée ton voyage et partage le lien : chacun dépose ses photos au fil des jours, elles se rangent toutes seules jour par jour. Au retour, MesVacances en fera un livre avec la carte du parcours.</p>
+        <p class="presentation-intro">Toute la famille et les amis déposent leurs photos au fil du voyage. Elles se rangent toutes seules, jour par jour. Au retour, MesVacances en fait un livre avec la carte du parcours.</p>
+        <form method="post" action="{{ path('acheter') }}">
+            <button type="submit" class="bouton bouton-acheter">Acheter MesVacances · {{ prix }} €</button>
+        </form>
+        <p class="presentation-note">Paiement unique, sans abonnement. Paiement sécurisé par Stripe.</p>
+        <p class="presentation-essai"><a class="bouton bouton-clair" href="{{ path('essai') }}">Essayer gratuitement</a></p>
+        <p class="presentation-note">Essai de {{ essaiJours }} jours, {{ essaiPhotos }} photos maximum, sans livre ni albums.</p>
     </section>
 
     <section class="carte">
-        <h2>Créer un voyage</h2>
-        {{ form_start(form) }}
-            {{ form_row(form.nom) }}
-            {{ form_row(form.lieuNom) }}
-            <ul class="suggestions" data-lieu-suggestions hidden></ul>
-            {{ form_widget(form.lieuLat) }}
-            {{ form_widget(form.lieuLng) }}
-            <div class="deux">
-                {{ form_row(form.dateDebut) }}
-                {{ form_row(form.dateFin) }}
-            </div>
-            {{ form_row(form.email) }}
-            <button type="submit" class="bouton">Créer le voyage</button>
-        {{ form_end(form) }}
+        <h2>Comment ça marche</h2>
+        <ol class="presentation-etapes">
+            <li><strong>Tu crées ton voyage.</strong> Un nom, une destination, des dates : tu reçois un lien et un QR code à partager.</li>
+            <li><strong>Chacun dépose ses photos.</strong> Depuis son téléphone, sans compte à créer. Les photos se classent jour par jour grâce à leur date.</li>
+            <li><strong>Tu composes le livre.</strong> Mise en page automatique, ou libre : tu dessines les cases, tu choisis les fonds, tu ajoutes des textes, même en arc de cercle.</li>
+            <li><strong>Tu télécharges le PDF.</strong> Couverture avec la carte de ta destination, une page par jour, prêt à garder ou à imprimer.</li>
+        </ol>
+    </section>
+
+    <section class="carte">
+        <h2>Ce que tu obtiens</h2>
+        <ul class="presentation-liste">
+            <li>Un lien et un QR code pour que tous les voyageurs ajoutent leurs photos</li>
+            <li>Les photos rangées par jour, avec leur vraie date</li>
+            <li>La carte de ta destination sur la couverture</li>
+            <li>Un éditeur de pages : photos, arrière-plans, couleurs, motifs et textes</li>
+            <li>Plusieurs versions de ton album pour comparer</li>
+            <li>Une appli installable sur ton téléphone</li>
+        </ul>
+    </section>
+
+    <section class="carte presentation-prix">
+        <p class="presentation-montant">{{ prix }} €</p>
+        <p>Un voyage, son album et son livre en PDF. Paiement unique.</p>
+        <form method="post" action="{{ path('acheter') }}">
+            <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
+        </form>
     </section>
 {% endblock %}

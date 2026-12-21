@@ -1498,3 +1498,89 @@ input.livre-sous-titre:focus {
 .texte-courbe input {
     width: 7rem;
 }
+
+.poignee-texte-courbe {
+    top: calc(100% + 6px);
+    left: calc(50% - 15px);
+    width: 30px;
+    height: 30px;
+    border-color: var(--blanc);
+    background: var(--teal);
+    cursor: ns-resize;
+    z-index: 2;
+}
+
+.poignee-texte-courbe::after {
+    content: '⌒';
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    font-size: 22px;
+    line-height: 30px;
+    text-align: center;
+}
+
+/* ----- Page de présentation ----- */
+.presentation {
+    padding: 1.5rem 0 1rem;
+}
+
+.presentation h1 {
+    font-size: 2rem;
+    line-height: 1.15;
+}
+
+.presentation-intro {
+    color: var(--gris);
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.presentation-note {
+    margin-top: 0.6rem;
+    color: var(--gris);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.bouton-acheter {
+    background: var(--corail);
+}
+
+.bouton-acheter:hover {
+    background: #e8643f;
+}
+
+.presentation-essai {
+    margin: 0.9rem 0 0;
+}
+
+.carte.essai {
+    border-color: var(--corail);
+    background: #fff3ec;
+}
+
+.presentation-etapes {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.presentation-liste {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.presentation-prix {
+    text-align: center;
+}
+
+.presentation-montant {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--teal-fonce);
+}

@@ -9,18 +9,140 @@ use App\Entity\Voyage;
 use App\Form\VoyageType;
 use App\Service\CarteStatique;
 use App\Service\MailVoyage;
+use App\Service\Paiement;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class AccueilController extends AbstractController
 {
+    /** Page de présentation : c'est ici qu'on achète MesVacances. */
     #[Route('/', name: 'accueil')]
-    public function accueil(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails): Response
+    public function accueil(Paiement $paiement): Response
     {
+        return $this->render('accueil.html.twig', [
+            'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
+            'paiementPret' => $paiement->estConfigure(),
+            'essaiJours' => Voyage::ESSAI_JOURS,
+            'essaiPhotos' => Voyage::ESSAI_PHOTOS,
+        ]);
+    }
+
+    /** Ouvre la page de paiement Stripe. */
+    #[Route('/acheter', name: 'acheter', methods: ['POST'])]
+    public function acheter(Request $request, Paiement $paiement): Response
+    {
+        try {
+            $url = $paiement->creerSession(
+                $this->generateUrl('creer', [], UrlGeneratorInterface::ABSOLUTE_URL).'?session_id={CHECKOUT_SESSION_ID}',
+                $this->generateUrl('accueil', [], UrlGeneratorInterface::ABSOLUTE_URL),
+            );
+        } catch (\Throwable) {
+            $this->addFlash('erreur', 'Le paiement n\'a pas pu être ouvert. Réessaie dans un instant.');
+
+            return $this->redirectToRoute('accueil');
+        }
+
+        return $this->redirect($url);
+    }
+
+    /** Formulaire de création d'un voyage, accessible seulement après un paiement. */
+    #[Route('/creer', name: 'creer')]
+    public function creer(Request $request, EntityManagerInterface $em, Paiement $paiement, CarteStatique $cartes, MailVoyage $mails): Response
+    {
+        $session = $request->getSession();
+
+        // Retour de Stripe : le paiement est vérifié auprès de Stripe, puis l'adresse est nettoyée.
+        $retour = $request->query->get('session_id');
+        if (is_string($retour) && '' !== $retour) {
+            $deja = $em->getRepository(Voyage::class)->findOneBy(['stripeSession' => $retour]);
+            if (null !== $deja) {
+                $this->addFlash('info', 'Ce paiement a déjà servi : voici ton voyage.');
+
+                return $this->redirectToRoute('gestion', ['codeGestion' => $deja->getCodeGestion()]);
+            }
+            if (!$paiement->estPaye($retour)) {
+                $this->addFlash('erreur', 'Le paiement n\'a pas été confirmé.');
+
+                return $this->redirectToRoute('accueil');
+            }
+            $session->set('achat', $retour);
+
+            return $this->redirectToRoute('creer');
+        }
+
+        $achat = $session->get('achat');
+        if (!is_string($achat) || '' === $achat) {
+            $this->addFlash('erreur', 'Pour créer un voyage, achète d\'abord MesVacances.');
+
+            return $this->redirectToRoute('accueil');
+        }
+
+        return $this->formulaire($request, $em, $cartes, $mails, $achat);
+    }
+
+    /** Formulaire de création d'un voyage d'essai gratuit (sans paiement). */
+    #[Route('/essai', name: 'essai')]
+    public function essai(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails): Response
+    {
+        return $this->formulaire($request, $em, $cartes, $mails, null);
+    }
+
+    /** Ouvre la page de paiement pour passer un voyage d'essai en version complète. */
+    #[Route('/gestion/{codeGestion}/acheter', name: 'acheter_voyage', requirements: ['codeGestion' => '[a-f0-9]{24}'], methods: ['POST'])]
+    public function acheterVoyage(string $codeGestion, EntityManagerInterface $em, Paiement $paiement): Response
+    {
+        $voyage = $this->voyageDeGestion($em, $codeGestion);
+        if (!$voyage->isEssai()) {
+            return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
+        }
+
+        try {
+            $url = $paiement->creerSession(
+                $this->generateUrl('activer', ['codeGestion' => $codeGestion], UrlGeneratorInterface::ABSOLUTE_URL).'?session_id={CHECKOUT_SESSION_ID}',
+                $this->generateUrl('gestion', ['codeGestion' => $codeGestion], UrlGeneratorInterface::ABSOLUTE_URL),
+            );
+        } catch (\Throwable) {
+            $this->addFlash('erreur', 'Le paiement n\'a pas pu être ouvert. Réessaie dans un instant.');
+
+            return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
+        }
+
+        return $this->redirect($url);
+    }
+
+    /** Retour de Stripe : le paiement est vérifié, puis le voyage d'essai passe en version complète. */
+    #[Route('/gestion/{codeGestion}/activer', name: 'activer', requirements: ['codeGestion' => '[a-f0-9]{24}'])]
+    public function activer(string $codeGestion, Request $request, EntityManagerInterface $em, Paiement $paiement): Response
+    {
+        $voyage = $this->voyageDeGestion($em, $codeGestion);
+        $retour = $request->query->get('session_id');
+
+        if ($voyage->isEssai() && is_string($retour) && '' !== $retour) {
+            if (null !== $em->getRepository(Voyage::class)->findOneBy(['stripeSession' => $retour])) {
+                $this->addFlash('erreur', 'Ce paiement a déjà servi pour un autre voyage.');
+            } elseif (!$paiement->estPaye($retour)) {
+                $this->addFlash('erreur', 'Le paiement n\'a pas été confirmé.');
+            } else {
+                $voyage->setEssai(false)->setStripeSession($retour);
+                $em->flush();
+                $this->addFlash('info', 'Merci ! Ton voyage est passé en version complète : le livre et les albums sont débloqués.');
+            }
+        }
+
+        return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
+    }
+
+    /** Crée le voyage : payé si une session Stripe est fournie, sinon voyage d'essai. */
+    private function formulaire(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails, ?string $achat): Response
+    {
+        $session = $request->getSession();
+        $essai = null === $achat;
+
         $voyage = new Voyage();
         $form = $this->createForm(VoyageType::class, $voyage);
         $form->handleRequest($request);
@@ -32,8 +154,12 @@ class AccueilController extends AbstractController
                 $voyage->setLieuLat($lat)->setLieuLng($lng);
             }
 
+            $voyage->setEssai($essai)->setStripeSession($achat);
             $em->persist($voyage);
             $em->flush();
+            if (!$essai) {
+                $session->remove('achat');
+            }
 
             // La carte de la destination est téléchargée tout de suite ; si elle échoue, le voyage est créé quand même.
             try {
@@ -53,7 +179,12 @@ class AccueilController extends AbstractController
             return $this->redirectToRoute('gestion', ['codeGestion' => $voyage->getCodeGestion()]);
         }
 
-        return $this->render('accueil.html.twig', ['form' => $form]);
+        return $this->render('creer.html.twig', [
+            'form' => $form,
+            'essai' => $essai,
+            'essaiJours' => Voyage::ESSAI_JOURS,
+            'essaiPhotos' => Voyage::ESSAI_PHOTOS,
+        ]);
     }
 
     #[Route('/manifest.webmanifest', name: 'manifest')]
@@ -79,6 +210,11 @@ class AccueilController extends AbstractController
         $reponse->headers->set('Content-Type', 'application/manifest+json');
 
         return $reponse;
+    }
+
+    private function voyageDeGestion(EntityManagerInterface $em, string $codeGestion): Voyage
+    {
+        return $em->getRepository(Voyage::class)->findOneBy(['codeGestion' => $codeGestion]) ?? throw $this->createNotFoundException();
     }
 
     private function coordonnee(mixed $valeur, float $min, float $max): ?float

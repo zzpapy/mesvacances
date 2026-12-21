@@ -10,7 +10,11 @@
 
     <section class="carte">
         <h2>Dépose tes photos du voyage</h2>
-        {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+        {% if voyage.envoiOuvert %}
+            {% include 'voyage/_envoi.html.twig' with {voyage: voyage} %}
+        {% else %}
+            <p>L'ajout de photos est fermé pour ce voyage. Demande à l'organisateur.</p>
+        {% endif %}
     </section>
 
     {% include 'voyage/_frise.html.twig' with {jours: jours} %}

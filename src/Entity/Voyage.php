@@ -13,8 +13,13 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: VoyageRepository::class)]
+#[ORM\UniqueConstraint(name: 'uniq_voyage_stripe_session', columns: ['stripe_session'])]
 class Voyage
 {
+    /** Essai gratuit : durée en jours et nombre maximal de photos. */
+    public const ESSAI_JOURS = 7;
+    public const ESSAI_PHOTOS = 15;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -64,6 +69,14 @@ class Voyage
     #[ORM\Column(length: 160, nullable: true)]
     private ?string $sousTitreLivre = null;
 
+    /** Session de paiement Stripe qui a servi à créer ce voyage (un paiement = un voyage). */
+    #[ORM\Column(length: 120, nullable: true)]
+    private ?string $stripeSession = null;
+
+    /** Voyage d'essai gratuit : limité dans le temps et en photos, sans livre ni albums. */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $essai = false;
+
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
@@ -83,6 +96,59 @@ class Voyage
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getStripeSession(): ?string
+    {
+        return $this->stripeSession;
+    }
+
+    public function setStripeSession(?string $stripeSession): static
+    {
+        $this->stripeSession = $stripeSession;
+
+        return $this;
+    }
+
+    public function isEssai(): bool
+    {
+        return $this->essai;
+    }
+
+    public function setEssai(bool $essai): static
+    {
+        $this->essai = $essai;
+
+        return $this;
+    }
+
+    public function getEssaiFin(): \DateTimeImmutable
+    {
+        return $this->createdAt->modify('+'.self::ESSAI_JOURS.' days');
+    }
+
+    /** Vrai si c'est un essai dont les 7 jours sont écoulés. */
+    public function essaiTermine(): bool
+    {
+        return $this->essai && new \DateTimeImmutable() > $this->getEssaiFin();
+    }
+
+    public function essaiJoursRestants(): int
+    {
+        $reste = $this->getEssaiFin()->getTimestamp() - time();
+
+        return max(0, (int) ceil($reste / 86400));
+    }
+
+    public function essaiPhotosRestantes(): int
+    {
+        return max(0, self::ESSAI_PHOTOS - $this->photos->count());
+    }
+
+    /** Vrai si on peut encore ajouter des photos (toujours vrai hors essai). */
+    public function envoiOuvert(): bool
+    {
+        return !$this->essai || (!$this->essaiTermine() && $this->essaiPhotosRestantes() > 0);
     }
 
     public function getCode(): string

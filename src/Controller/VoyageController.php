@@ -10,6 +10,7 @@ use App\Repository\PhotoRepository;
 use App\Repository\VoyageRepository;
 use App\Service\CarteStatique;
 use App\Service\JoursVoyage;
+use App\Service\Paiement;
 use App\Service\PhotoStockage;
 use Doctrine\ORM\EntityManagerInterface;
 use Endroid\QrCode\Builder\Builder;
@@ -55,6 +56,8 @@ class VoyageController extends AbstractController
             'carteStatique' => $cartes->existe($voyage),
             'urlInvite' => $this->generateUrl('invite', ['code' => $voyage->getCode()], UrlGeneratorInterface::ABSOLUTE_URL),
             'urlGestion' => $this->generateUrl('gestion', ['codeGestion' => $voyage->getCodeGestion()], UrlGeneratorInterface::ABSOLUTE_URL),
+            'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
+            'essaiPhotos' => Voyage::ESSAI_PHOTOS,
         ]);
     }
 
@@ -76,6 +79,14 @@ class VoyageController extends AbstractController
     public function envoi(string $code, Request $request, EntityManagerInterface $em, PhotoStockage $stockage): JsonResponse
     {
         $voyage = $this->voyageDuLien($code);
+
+        // Essai gratuit : 7 jours et 15 photos au maximum.
+        if ($voyage->essaiTermine()) {
+            return new JsonResponse(['ok' => false, 'message' => "L'essai gratuit de ce voyage est terminé : l'organisateur doit passer à la version complète pour ajouter des photos."], 403);
+        }
+        if ($voyage->isEssai() && $voyage->essaiPhotosRestantes() <= 0) {
+            return new JsonResponse(['ok' => false, 'message' => "La limite de ".Voyage::ESSAI_PHOTOS." photos de l'essai gratuit est atteinte."], 403);
+        }
 
         $fichier = $request->files->get('photo');
         if (!$fichier instanceof UploadedFile || !$fichier->isValid()) {
