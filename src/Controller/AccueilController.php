@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Entity\Voyage;
 use App\Form\VoyageType;
 use App\Repository\VoyageRepository;
+use App\Service\Achats;
 use App\Service\CarteStatique;
 use App\Service\MailVoyage;
 use App\Service\Paiement;
@@ -28,7 +29,7 @@ class AccueilController extends AbstractController
      * son dernier voyage ; un invité retrouve le dernier voyage ouvert avec son lien.
      */
     #[Route('/', name: 'accueil')]
-    public function accueil(Request $request, Paiement $paiement, VoyageRepository $voyages, EntityManagerInterface $em): Response
+    public function accueil(Request $request, Paiement $paiement, VoyageRepository $voyages, Achats $achats): Response
     {
         $hoteReferent = parse_url((string) $request->headers->get('Referer', ''), PHP_URL_HOST);
         if ($hoteReferent !== $request->getHost()) {
@@ -48,7 +49,7 @@ class AccueilController extends AbstractController
         return $this->render('accueil.html.twig', [
             'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
             'paiementPret' => $paiement->estConfigure(),
-            'achatPret' => null !== $this->achatEnAttente($request, $em),
+            'achatPret' => $achats->estAchete($this->getUser()),
             'essaiJours' => Voyage::ESSAI_JOURS,
             'essaiPhotos' => Voyage::ESSAI_PHOTOS,
         ]);
@@ -56,9 +57,13 @@ class AccueilController extends AbstractController
 
     /** Ouvre la page de paiement Stripe. */
     #[Route('/acheter', name: 'acheter', methods: ['POST'])]
-    public function acheter(Request $request, Paiement $paiement): Response
+    public function acheter(Paiement $paiement, Achats $achats): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
+
+        if ($achats->estAchete($this->getUser())) {
+            return $this->redirectToRoute('creer');
+        }
 
         try {
             $url = $paiement->creerSession(
@@ -76,77 +81,78 @@ class AccueilController extends AbstractController
 
     /**
      * Lien « Nouveau voyage » : ouvre directement le formulaire de création.
-     * Formulaire payé si un achat est en attente, sinon formulaire d'essai (le voyage peut passer en version complète ensuite).
+     * Compte qui a payé : voyage complet. Sinon voyage d'essai, qui passe en version complète au paiement.
      */
     #[Route('/nouveau-voyage', name: 'nouveau_voyage')]
-    public function nouveau(Request $request, EntityManagerInterface $em): Response
+    public function nouveau(Achats $achats): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
-        return $this->redirectToRoute(null !== $this->achatEnAttente($request, $em) ? 'creer' : 'essai');
+        return $this->redirectToRoute($achats->estAchete($this->getUser()) ? 'creer' : 'essai');
     }
 
-    /** Formulaire de création d'un voyage, accessible seulement après un paiement. */
+    /** Formulaire de création d'un voyage pour un compte qui a payé ; retour de Stripe après le paiement. */
     #[Route('/creer', name: 'creer')]
-    public function creer(Request $request, EntityManagerInterface $em, Paiement $paiement, CarteStatique $cartes, MailVoyage $mails): Response
+    public function creer(Request $request, EntityManagerInterface $em, Paiement $paiement, Achats $achats, CarteStatique $cartes, MailVoyage $mails): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
-        // Retour de Stripe : le paiement est vérifié auprès de Stripe, puis l'adresse est nettoyée.
+        $user = $this->getUser();
+
+        // Retour de Stripe : le paiement est vérifié auprès de Stripe, puis enregistré sur le compte.
         $retour = $request->query->get('session_id');
         if (is_string($retour) && '' !== $retour) {
-            $deja = $em->getRepository(Voyage::class)->findOneBy(['stripeSession' => $retour]);
-            if (null !== $deja) {
-                $this->addFlash('info', 'Ce paiement a déjà servi : voici ton voyage.');
+            if ($user instanceof User && $user->getAchatEnAttente() === $retour) {
+                return $this->redirectToRoute('creer');
+            }
+            $voyageLie = $em->getRepository(Voyage::class)->findOneBy(['stripeSession' => $retour]);
+            $compteLie = $em->getRepository(User::class)->findOneBy(['achatEnAttente' => $retour]);
+            if ((null !== $voyageLie && $voyageLie->getOrganisateur() !== $user) || (null !== $compteLie && $compteLie !== $user)) {
+                $this->addFlash('erreur', 'Ce paiement a déjà servi pour un autre compte.');
 
-                return $this->redirectToRoute('gestion', ['codeGestion' => $deja->getCodeGestion()]);
+                return $this->redirectToRoute('accueil');
             }
             if (!$paiement->estPaye($retour)) {
                 $this->addFlash('erreur', 'Le paiement n\'a pas été confirmé.');
 
                 return $this->redirectToRoute('accueil');
             }
-            $this->getUser()->setAchatEnAttente($retour);
-            $em->flush();
+            $achats->marquerPaye($user, $retour);
 
             return $this->redirectToRoute('creer');
         }
 
-        $achat = $this->achatEnAttente($request, $em);
-        if (null === $achat) {
-            $this->addFlash('erreur', 'Pour créer un voyage, achète d\'abord MesVacances.');
+        if (!$achats->estAchete($user)) {
+            $this->addFlash('erreur', 'Pour créer un voyage complet, achète d\'abord MesVacances, ou fais un essai gratuit.');
 
             return $this->redirectToRoute('accueil');
         }
 
-        return $this->formulaire($request, $em, $cartes, $mails, $achat);
+        return $this->formulaire($request, $em, $cartes, $mails, true);
     }
 
-    /** Formulaire de création d'un voyage d'essai gratuit (sans paiement). */
+    /** Formulaire de création d'un voyage d'essai gratuit (complet si le compte a déjà payé). */
     #[Route('/essai', name: 'essai')]
-    public function essai(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails): Response
+    public function essai(Request $request, EntityManagerInterface $em, Achats $achats, CarteStatique $cartes, MailVoyage $mails): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
-        return $this->formulaire($request, $em, $cartes, $mails, null);
+        return $this->formulaire($request, $em, $cartes, $mails, $achats->estAchete($this->getUser()));
     }
 
     /** Ouvre la page de paiement pour passer un voyage d'essai en version complète. */
     #[Route('/gestion/{codeGestion}/acheter', name: 'acheter_voyage', requirements: ['codeGestion' => '[a-f0-9]{24}'], methods: ['POST'])]
-    public function acheterVoyage(string $codeGestion, Request $request, EntityManagerInterface $em, Paiement $paiement): Response
+    public function acheterVoyage(string $codeGestion, EntityManagerInterface $em, Paiement $paiement, Achats $achats): Response
     {
         $voyage = $this->voyageDeGestion($em, $codeGestion);
         if (!$voyage->isEssai()) {
             return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
         }
 
-        // Un paiement déjà fait et pas encore utilisé sert tout de suite, sans repayer.
-        $achat = $this->achatEnAttente($request, $em);
-        if (null !== $achat) {
-            $voyage->setEssai(false)->setStripeSession($achat);
-            $this->getUser()->setAchatEnAttente(null);
+        // Compte déjà payé : le voyage passe en version complète sans nouveau paiement.
+        if ($achats->estAchete($this->getUser())) {
+            $voyage->setEssai(false);
             $em->flush();
-            $this->addFlash('info', 'Ton achat a servi : ton voyage est passé en version complète, le livre et les albums sont débloqués.');
 
             return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
         }
@@ -167,7 +173,7 @@ class AccueilController extends AbstractController
 
     /** Retour de Stripe : le paiement est vérifié, puis le voyage d'essai passe en version complète. */
     #[Route('/gestion/{codeGestion}/activer', name: 'activer', requirements: ['codeGestion' => '[a-f0-9]{24}'])]
-    public function activer(string $codeGestion, Request $request, EntityManagerInterface $em, Paiement $paiement): Response
+    public function activer(string $codeGestion, Request $request, EntityManagerInterface $em, Paiement $paiement, Achats $achats): Response
     {
         $voyage = $this->voyageDeGestion($em, $codeGestion);
         $retour = $request->query->get('session_id');
@@ -180,6 +186,9 @@ class AccueilController extends AbstractController
             } else {
                 $voyage->setEssai(false)->setStripeSession($retour);
                 $em->flush();
+                if ($this->getUser() instanceof User) {
+                    $achats->marquerPaye($this->getUser(), $retour);
+                }
                 $this->addFlash('info', 'Merci ! Ton voyage est passé en version complète : le livre et les albums sont débloqués.');
             }
         }
@@ -188,9 +197,9 @@ class AccueilController extends AbstractController
     }
 
     /** Crée le voyage : payé si une session Stripe est fournie, sinon voyage d'essai. */
-    private function formulaire(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails, ?string $achat): Response
+    private function formulaire(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails, bool $achete): Response
     {
-        $essai = null === $achat;
+        $essai = !$achete;
 
         $voyage = new Voyage();
         $form = $this->createForm(VoyageType::class, $voyage);
@@ -203,10 +212,7 @@ class AccueilController extends AbstractController
                 $voyage->setLieuLat($lat)->setLieuLng($lng);
             }
 
-            $voyage->setEssai($essai)->setStripeSession($achat)->setOrganisateur($this->getUser());
-            if (!$essai) {
-                $this->getUser()->setAchatEnAttente(null);
-            }
+            $voyage->setEssai($essai)->setOrganisateur($this->getUser());
             $em->persist($voyage);
             $em->flush();
 
@@ -259,32 +265,6 @@ class AccueilController extends AbstractController
         $reponse->headers->set('Content-Type', 'application/manifest+json');
 
         return $reponse;
-    }
-
-    /**
-     * Paiement confirmé et pas encore utilisé, rattaché au compte. Un achat resté dans la session
-     * du navigateur (ancien fonctionnement) est rattaché au compte au passage.
-     */
-    private function achatEnAttente(Request $request, EntityManagerInterface $em): ?string
-    {
-        $user = $this->getUser();
-        if (!$user instanceof User) {
-            return null;
-        }
-
-        $session = $request->getSession();
-        $ancien = $session->get('achat');
-        if (is_string($ancien) && '' !== $ancien) {
-            if (null === $user->getAchatEnAttente() && null === $em->getRepository(Voyage::class)->findOneBy(['stripeSession' => $ancien])) {
-                $user->setAchatEnAttente($ancien);
-                $em->flush();
-            }
-            $session->remove('achat');
-        }
-
-        $achat = $user->getAchatEnAttente();
-
-        return is_string($achat) && '' !== $achat ? $achat : null;
     }
 
     private function voyageDeGestion(EntityManagerInterface $em, string $codeGestion): Voyage

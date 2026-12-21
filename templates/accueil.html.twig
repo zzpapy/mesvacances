@@ -40,7 +40,7 @@
         <p class="presentation-intro">Toute la famille et les amis déposent leurs photos au fil du voyage. Elles se rangent toutes seules, jour par jour. Au retour, MesVacances en fait un livre avec la carte du parcours.</p>
         {% if is_granted('ROLE_USER') and achatPret %}
             <p class="presentation-compte"><a class="bouton bouton-acheter" href="{{ path('creer') }}">Créer mon voyage</a></p>
-            <p class="presentation-note">Ton paiement est bien reçu : il ne reste qu'à créer ton voyage.</p>
+            <p class="presentation-note">Ton compte est complet : tes voyages ont le livre et les albums.</p>
         {% elseif is_granted('ROLE_USER') %}
             <form method="post" action="{{ path('acheter') }}">
                 <button type="submit" class="bouton bouton-acheter">Acheter&nbsp;MesVacances&nbsp;·&nbsp;{{ prix }}&nbsp;€</button>
@@ -77,17 +77,17 @@
         </ul>
     </section>
 
-    <section class="carte presentation-prix">
-        <p class="presentation-montant">{{ prix }}&nbsp;€</p>
-        <p>Un voyage, son album et son livre en PDF. Paiement unique.</p>
-        {% if is_granted('ROLE_USER') and achatPret %}
-            <a class="bouton bouton-acheter" href="{{ path('creer') }}">Créer mon voyage</a>
-        {% elseif is_granted('ROLE_USER') %}
-            <form method="post" action="{{ path('acheter') }}">
-                <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
-            </form>
-        {% else %}
-            <a class="bouton bouton-acheter" href="{{ path('inscription') }}">Créer un compte</a>
-        {% endif %}
-    </section>
+    {% if not achatPret %}
+        <section class="carte presentation-prix">
+            <p class="presentation-montant">{{ prix }}&nbsp;€</p>
+            <p>Tous tes voyages, leurs albums et leurs livres en PDF. Paiement unique.</p>
+            {% if is_granted('ROLE_USER') %}
+                <form method="post" action="{{ path('acheter') }}">
+                    <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
+                </form>
+            {% else %}
+                <a class="bouton bouton-acheter" href="{{ path('inscription') }}">Créer un compte</a>
+            {% endif %}
+        </section>
+    {% endif %}
 {% endblock %}
