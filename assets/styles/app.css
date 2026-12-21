@@ -46,7 +46,9 @@ p {
 /* En-tête et page */
 .entete {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 0.4rem 1rem;
     background: var(--teal);
     padding: 0.75rem 1rem;
 }
@@ -145,6 +147,7 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="password"],
 input[type="date"] {
     display: block;
     width: 100%;
@@ -159,6 +162,7 @@ input[type="date"] {
 
 input[type="text"]:focus,
 input[type="email"]:focus,
+input[type="password"]:focus,
 input[type="date"]:focus {
     outline: 2px solid var(--teal);
     border-color: var(--teal);
@@ -1651,4 +1655,112 @@ html.verrouille .verrou .bouton {
     padding: 0.4rem 1rem;
     font-weight: 700;
     font-size: 1rem;
+}
+
+/* Compte et espace de l'organisateur */
+.presentation-compte {
+    margin: 0 0 0.75rem;
+}
+
+.presentation-compte .bouton {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.menu-entete {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-left: auto;
+}
+
+.menu-entete .lien-entete {
+    margin-left: 0;
+    font-size: 0.9rem;
+}
+
+.email-entete {
+    flex-basis: 100%;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #fff;
+    opacity: 0.85;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.voyage-carte {
+    display: block;
+    color: var(--texte);
+    text-decoration: none;
+}
+
+.voyage-carte-nom {
+    display: block;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.voyage-carte-lieu,
+.voyage-carte-dates {
+    display: block;
+    color: var(--gris);
+    font-size: 0.95rem;
+}
+
+.voyage-carte-essai {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: #fde8dc;
+    color: #a23d12;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+a.bouton {
+    text-decoration: none;
+}
+
+/* Petit œil des champs de mot de passe */
+.champ-mdp {
+    position: relative;
+}
+
+.champ-mdp input {
+    padding-right: 3rem;
+}
+
+.champ-mdp-oeil {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.85rem;
+    right: 0;
+    width: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    color: var(--gris);
+    cursor: pointer;
+}
+
+.champ-mdp-oeil:hover {
+    color: var(--teal);
+}
+
+/* Messages d'erreur sous les champs */
+.champ-erreur {
+    margin: -0.6rem 0 1rem;
+    color: #b3261e;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input.invalide {
+    border-color: #b3261e;
 }

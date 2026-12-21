@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte · MesVacances{% endblock %}
+
+{% block body %}
+    <section class="carte">
+        <h1>Créer un compte</h1>
+        <p class="presentation-note">Ton compte sert à créer et retrouver tes voyages. Les voyageurs que tu invites n'ont pas besoin de compte.</p>
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate', 'data-validation': ''}}) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.motDePasse.first) }}
+            {{ form_row(form.motDePasse.second) }}
+            {{ form_errors(form.motDePasse) }}
+            <button type="submit" class="bouton">Créer mon compte</button>
+        {{ form_end(form) }}
+        <p class="presentation-note">Déjà un compte ? <a href="{{ path('connexion') }}">Me connecter</a></p>
+    </section>
+{% endblock %}

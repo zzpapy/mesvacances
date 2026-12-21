@@ -13,7 +13,7 @@
             <p>Teste MesVacances pendant {{ essaiJours }} jours avec {{ essaiPhotos }} photos au maximum. Le livre et les albums sont réservés à la version complète, que tu pourras prendre plus tard sans perdre tes photos.</p>
         {% else %}
             <h1>Merci pour ton achat</h1>
-            <p>Crée maintenant ton voyage : tu recevras par e-mail ton lien de gestion, le lien à partager aux voyageurs et le QR code.</p>
+            <p>Crée maintenant ton voyage : tu recevras par e-mail, à l'adresse de ton compte, ton lien de gestion, le lien à partager aux voyageurs et le QR code.</p>
         {% endif %}
     </section>
 
@@ -29,7 +29,6 @@
                 {{ form_row(form.dateDebut) }}
                 {{ form_row(form.dateFin) }}
             </div>
-            {{ form_row(form.email) }}
             <button type="submit" class="bouton">Créer le voyage</button>
         {{ form_end(form) }}
     </section>

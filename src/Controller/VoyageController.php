@@ -28,7 +28,6 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class VoyageController extends AbstractController
 {
-    public const COOKIE_GESTION = 'mv_gestion';
     public const COOKIE_INVITE = 'mv_invite';
 
     public function __construct(
@@ -52,7 +51,7 @@ class VoyageController extends AbstractController
             }
         }
 
-        $reponse = $this->render('voyage/gestion.html.twig', [
+        return $this->render('voyage/gestion.html.twig', [
             'voyage' => $voyage,
             'jours' => $liste,
             'points' => $jours->lieux($liste),
@@ -63,9 +62,6 @@ class VoyageController extends AbstractController
             'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
             'essaiPhotos' => Voyage::ESSAI_PHOTOS,
         ]);
-        $reponse->headers->setCookie($this->cookie(self::COOKIE_GESTION, $voyage->getCodeGestion()));
-
-        return $reponse;
     }
 
     #[Route('/v/{code}', name: 'invite', requirements: ['code' => '[a-f0-9]{16}'])]

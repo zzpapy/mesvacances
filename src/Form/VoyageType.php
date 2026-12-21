@@ -8,13 +8,10 @@ namespace App\Form;
 use App\Entity\Voyage;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Email;
-use Symfony\Component\Validator\Constraints\NotBlank;
 
 class VoyageType extends AbstractType
 {
@@ -55,16 +52,6 @@ class VoyageType extends AbstractType
                 'label' => 'Retour',
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
-            ])
-            ->add('email', EmailType::class, [
-                'label' => 'Ton e-mail',
-                'mapped' => false,
-                'help' => 'Tu y reçois ton lien de gestion, le lien à partager aux voyageurs et le QR code.',
-                'constraints' => [
-                    new NotBlank(message: 'Indique ton e-mail.'),
-                    new Email(message: 'Cet e-mail ne semble pas valide.'),
-                ],
-                'attr' => ['placeholder' => 'Ex. : prenom.nom@gmail.com', 'maxlength' => 180, 'autocomplete' => 'email'],
             ]);
     }
 

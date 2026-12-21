@@ -22,23 +22,25 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 class AccueilController extends AbstractController
 {
     /**
-     * Page de présentation : c'est ici qu'on achète MesVacances.
-     * À l'ouverture de l'appli (icône ou adresse tapée : pas de page du site comme origine),
-     * on renvoie vers le dernier voyage ouvert sur cet appareil, retrouvé en base.
+     * Page de présentation : on y crée un compte, on s'y connecte, puis on y achète MesVacances.
+     * À l'ouverture de l'appli (pas de page du site comme origine), l'organisateur connecté retrouve
+     * son dernier voyage ; un invité retrouve le dernier voyage ouvert avec son lien.
      */
     #[Route('/', name: 'accueil')]
     public function accueil(Request $request, Paiement $paiement, VoyageRepository $voyages): Response
     {
         $hoteReferent = parse_url((string) $request->headers->get('Referer', ''), PHP_URL_HOST);
         if ($hoteReferent !== $request->getHost()) {
-            $codeGestion = (string) $request->cookies->get(VoyageController::COOKIE_GESTION, '');
-            if (1 === preg_match('/^[a-f0-9]{24}$/', $codeGestion) && null !== $voyages->findOneBy(['codeGestion' => $codeGestion])) {
-                return $this->redirectToRoute('gestion', ['codeGestion' => $codeGestion]);
-            }
-
-            $code = (string) $request->cookies->get(VoyageController::COOKIE_INVITE, '');
-            if (1 === preg_match('/^[a-f0-9]{16}$/', $code) && null !== $voyages->findOneBy(['code' => $code])) {
-                return $this->redirectToRoute('invite', ['code' => $code]);
+            if (null !== $this->getUser()) {
+                $dernier = $voyages->findOneBy(['organisateur' => $this->getUser()], ['createdAt' => 'DESC']);
+                if (null !== $dernier) {
+                    return $this->redirectToRoute('gestion', ['codeGestion' => $dernier->getCodeGestion()]);
+                }
+            } else {
+                $code = (string) $request->cookies->get(VoyageController::COOKIE_INVITE, '');
+                if (1 === preg_match('/^[a-f0-9]{16}$/', $code) && null !== $voyages->findOneBy(['code' => $code])) {
+                    return $this->redirectToRoute('invite', ['code' => $code]);
+                }
             }
         }
 
@@ -54,6 +56,8 @@ class AccueilController extends AbstractController
     #[Route('/acheter', name: 'acheter', methods: ['POST'])]
     public function acheter(Request $request, Paiement $paiement): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         try {
             $url = $paiement->creerSession(
                 $this->generateUrl('creer', [], UrlGeneratorInterface::ABSOLUTE_URL).'?session_id={CHECKOUT_SESSION_ID}',
@@ -72,6 +76,8 @@ class AccueilController extends AbstractController
     #[Route('/creer', name: 'creer')]
     public function creer(Request $request, EntityManagerInterface $em, Paiement $paiement, CarteStatique $cartes, MailVoyage $mails): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         $session = $request->getSession();
 
         // Retour de Stripe : le paiement est vérifié auprès de Stripe, puis l'adresse est nettoyée.
@@ -107,6 +113,8 @@ class AccueilController extends AbstractController
     #[Route('/essai', name: 'essai')]
     public function essai(Request $request, EntityManagerInterface $em, CarteStatique $cartes, MailVoyage $mails): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         return $this->formulaire($request, $em, $cartes, $mails, null);
     }
 
@@ -172,7 +180,7 @@ class AccueilController extends AbstractController
                 $voyage->setLieuLat($lat)->setLieuLng($lng);
             }
 
-            $voyage->setEssai($essai)->setStripeSession($achat);
+            $voyage->setEssai($essai)->setStripeSession($achat)->setOrganisateur($this->getUser());
             $em->persist($voyage);
             $em->flush();
             if (!$essai) {
@@ -186,7 +194,7 @@ class AccueilController extends AbstractController
             }
 
             // L'e-mail des liens est envoyé tout de suite ; s'il échoue, le voyage existe quand même.
-            $email = (string) $form->get('email')->getData();
+            $email = $this->getUser()->getUserIdentifier();
             try {
                 $mails->envoyerCreation($voyage, $email);
                 $this->addFlash('info', 'Un e-mail avec tes liens vient d\'être envoyé à '.$email.'.');

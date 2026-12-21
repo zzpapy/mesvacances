@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes voyages · MesVacances{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <h1>Mes voyages</h1>
+    </section>
+
+    {% if voyages is empty %}
+        <section class="carte">
+            <p>Tu n'as pas encore de voyage.</p>
+        </section>
+    {% else %}
+        {% for voyage in voyages %}
+            <a class="carte voyage-carte" href="{{ path('gestion', {codeGestion: voyage.codeGestion}) }}">
+                <span class="voyage-carte-nom">{{ voyage.nom }}</span>
+                {% if voyage.lieuNom %}
+                    <span class="voyage-carte-lieu">{{ voyage.lieuNom }}</span>
+                {% endif %}
+                <span class="voyage-carte-dates">Du {{ voyage.dateDebut|date('d/m/Y') }} au {{ voyage.dateFin|date('d/m/Y') }}</span>
+                {% if voyage.essai %}
+                    <span class="voyage-carte-essai">
+                        {% if voyage.essaiTermine %}Essai terminé{% else %}Essai · {{ voyage.essaiJoursRestants }} j restants{% endif %}
+                    </span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    {% endif %}
+
+    <p><a class="bouton" href="{{ path('accueil') }}">Nouveau voyage</a></p>
+{% endblock %}

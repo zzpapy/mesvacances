@@ -77,6 +77,11 @@ class Voyage
     #[ORM\Column(options: ['default' => false])]
     private bool $essai = false;
 
+    /** Organisateur du voyage (son compte). */
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?User $organisateur = null;
+
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
@@ -113,6 +118,18 @@ class Voyage
     public function isEssai(): bool
     {
         return $this->essai;
+    }
+
+    public function getOrganisateur(): ?User
+    {
+        return $this->organisateur;
+    }
+
+    public function setOrganisateur(?User $organisateur): static
+    {
+        $this->organisateur = $organisateur;
+
+        return $this;
     }
 
     public function setEssai(bool $essai): static

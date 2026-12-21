@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion · MesVacances{% endblock %}
+
+{% block body %}
+    <section class="carte">
+        <h1>Connexion</h1>
+        {% if erreur %}
+            <p class="message-erreur">E-mail ou mot de passe incorrect.</p>
+        {% endif %}
+        <form method="post" action="{{ path('connexion') }}" novalidate data-validation>
+            <div>
+                <label for="connexion-email">Ton e-mail</label>
+                <input type="email" id="connexion-email" name="_username" value="{{ dernierEmail }}" placeholder="Ex. : prenom.nom@gmail.com" maxlength="180" autocomplete="email" required>
+            </div>
+            <div>
+                <label for="connexion-mot-de-passe">Mot de passe</label>
+                <input type="password" id="connexion-mot-de-passe" name="_password" placeholder="Ton mot de passe" autocomplete="current-password" required>
+            </div>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit" class="bouton">Me connecter</button>
+        </form>
+        <p class="presentation-note">Pas encore de compte ? <a href="{{ path('inscription') }}">Créer un compte</a></p>
+    </section>
+{% endblock %}

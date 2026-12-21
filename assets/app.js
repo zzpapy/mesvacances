@@ -4,6 +4,8 @@
 import './styles/app.css';
 import './pwa.js';
 import './empreinte.js';
+import './mot-de-passe.js';
+import './validation.js';
 import './envoi.js';
 import './gestion.js';
 import './carte.js';

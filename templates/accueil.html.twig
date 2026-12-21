@@ -13,12 +13,18 @@
     <section class="presentation">
         <h1>Vos vacances, en livre souvenir</h1>
         <p class="presentation-intro">Toute la famille et les amis déposent leurs photos au fil du voyage. Elles se rangent toutes seules, jour par jour. Au retour, MesVacances en fait un livre avec la carte du parcours.</p>
-        <form method="post" action="{{ path('acheter') }}">
-            <button type="submit" class="bouton bouton-acheter">Acheter MesVacances · {{ prix }} €</button>
-        </form>
-        <p class="presentation-note">Paiement unique, sans abonnement. Paiement sécurisé par Stripe.</p>
-        <p class="presentation-essai"><a class="bouton bouton-clair" href="{{ path('essai') }}">Essayer gratuitement</a></p>
-        <p class="presentation-note">Essai de {{ essaiJours }} jours, {{ essaiPhotos }} photos maximum, sans livre ni albums.</p>
+        {% if is_granted('ROLE_USER') %}
+            <form method="post" action="{{ path('acheter') }}">
+                <button type="submit" class="bouton bouton-acheter">Acheter MesVacances · {{ prix }} €</button>
+            </form>
+            <p class="presentation-note">Paiement unique, sans abonnement. Paiement sécurisé par Stripe.</p>
+            <p class="presentation-essai"><a class="bouton bouton-clair" href="{{ path('essai') }}">Essayer gratuitement</a></p>
+            <p class="presentation-note">Essai de {{ essaiJours }} jours, {{ essaiPhotos }} photos maximum, sans livre ni albums.</p>
+        {% else %}
+            <p class="presentation-compte"><a class="bouton" href="{{ path('connexion') }}">Connexion</a></p>
+            <p class="presentation-compte"><a class="bouton bouton-clair" href="{{ path('inscription') }}">Créer un compte</a></p>
+            <p class="presentation-note">Un compte pour créer et retrouver tes voyages. Les voyageurs invités n'en ont pas besoin. Achat unique de {{ prix }} €, sans abonnement, ou essai gratuit de {{ essaiJours }} jours.</p>
+        {% endif %}
     </section>
 
     <section class="carte">
@@ -46,8 +52,12 @@
     <section class="carte presentation-prix">
         <p class="presentation-montant">{{ prix }} €</p>
         <p>Un voyage, son album et son livre en PDF. Paiement unique.</p>
-        <form method="post" action="{{ path('acheter') }}">
-            <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
-        </form>
+        {% if is_granted('ROLE_USER') %}
+            <form method="post" action="{{ path('acheter') }}">
+                <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
+            </form>
+        {% else %}
+            <a class="bouton bouton-acheter" href="{{ path('inscription') }}">Créer un compte</a>
+        {% endif %}
     </section>
 {% endblock %}

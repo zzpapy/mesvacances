@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0e7c86">
     <link rel="manifest" href="{{ path('manifest') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('icon.svg') }}">
-    <script>try{if(localStorage.getItem('mv_empreinte')&&!sessionStorage.getItem('mv_deverrouille')){document.documentElement.classList.add('verrouille');}if((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&location.pathname==='/'&&document.referrer.indexOf(location.origin)!==0){var u=localStorage.getItem('mv_dernier_voyage')||localStorage.getItem('mv_dernier_invite');if(u){location.replace(u);}}}catch(e){}try{var p=location.pathname;if(/^\/gestion\/[a-f0-9]{24}\/?$/.test(p)){localStorage.setItem('mv_dernier_voyage',p);}else if(/^\/v\/[a-f0-9]{16}\/?$/.test(p)){localStorage.setItem('mv_dernier_invite',p);}}catch(e){}</script>
+    <script src="{{ asset('demarrage.js') }}"></script>
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -41,6 +41,14 @@
         <a class="logo" href="{% block lien_logo %}{{ path('accueil') }}{% endblock %}">MesVacances</a>
         {% if app.environment == 'dev' %}
             <a class="lien-entete" href="{{ path('mes_albums') }}">Mes albums</a>
+        {% endif %}
+        {% if is_granted('ROLE_USER') %}
+            <nav class="menu-entete">
+                <span class="email-entete">{{ app.user.userIdentifier }}</span>
+                <a class="lien-entete" href="{{ path('mes_voyages') }}">Mes voyages</a>
+                <a class="lien-entete" href="{{ path('accueil') }}">Nouveau voyage</a>
+                <a class="lien-entete" href="{{ path('deconnexion') }}">Déconnexion</a>
+            </nav>
         {% endif %}
     </header>
 
