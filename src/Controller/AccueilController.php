@@ -47,6 +47,7 @@ class AccueilController extends AbstractController
         return $this->render('accueil.html.twig', [
             'prix' => (int) (Paiement::PRIX_CENTIMES / 100),
             'paiementPret' => $paiement->estConfigure(),
+            'achatPret' => is_string($request->getSession()->get('achat')) && '' !== $request->getSession()->get('achat'),
             'essaiJours' => Voyage::ESSAI_JOURS,
             'essaiPhotos' => Voyage::ESSAI_PHOTOS,
         ]);
@@ -70,6 +71,20 @@ class AccueilController extends AbstractController
         }
 
         return $this->redirect($url);
+    }
+
+    /**
+     * Lien « Nouveau voyage » : ouvre directement le formulaire de création.
+     * Formulaire payé si un achat est en attente, sinon formulaire d'essai (le voyage peut passer en version complète ensuite).
+     */
+    #[Route('/nouveau-voyage', name: 'nouveau_voyage')]
+    public function nouveau(Request $request): Response
+    {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        $achat = $request->getSession()->get('achat');
+
+        return $this->redirectToRoute(is_string($achat) && '' !== $achat ? 'creer' : 'essai');
     }
 
     /** Formulaire de création d'un voyage, accessible seulement après un paiement. */

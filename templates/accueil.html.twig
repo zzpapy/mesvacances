@@ -2,6 +2,31 @@
 
 {% block title %}MesVacances · Les photos de vos vacances, jour après jour{% endblock %}
 
+{% block description %}Toute la famille dépose ses photos pendant le voyage : elles se rangent jour par jour, avec la carte du parcours et un album de vacances en PDF. {{ prix }} € une fois, sans abonnement.{% endblock %}
+
+{% block robots %}index, follow{% endblock %}
+
+{% block canonique %}{{ url('accueil') }}{% endblock %}
+
+{% block donnees_structurees %}
+    <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        'name': 'MesVacances',
+        'url': url('accueil'),
+        'inLanguage': 'fr',
+        'applicationCategory': 'TravelApplication',
+        'operatingSystem': 'Web, Android, iOS',
+        'description': 'Photos de vacances partagées par toute la famille, rangées jour par jour, avec carte du parcours et album de vacances en PDF.',
+        'offers': {
+            '@type': 'Offer',
+            'price': prix,
+            'priceCurrency': 'EUR'
+        },
+        'author': {'@type': 'Person', 'name': 'Gregory Pace'}
+    }|json_encode|raw }}</script>
+{% endblock %}
+
 {% block body %}
     {% for message in app.flashes('info') %}
         <p class="message-info">{{ message }}</p>
@@ -13,7 +38,10 @@
     <section class="presentation">
         <h1>Vos vacances, en livre souvenir</h1>
         <p class="presentation-intro">Toute la famille et les amis déposent leurs photos au fil du voyage. Elles se rangent toutes seules, jour par jour. Au retour, MesVacances en fait un livre avec la carte du parcours.</p>
-        {% if is_granted('ROLE_USER') %}
+        {% if is_granted('ROLE_USER') and achatPret %}
+            <p class="presentation-compte"><a class="bouton bouton-acheter" href="{{ path('creer') }}">Créer mon voyage</a></p>
+            <p class="presentation-note">Ton paiement est bien reçu : il ne reste qu'à créer ton voyage.</p>
+        {% elseif is_granted('ROLE_USER') %}
             <form method="post" action="{{ path('acheter') }}">
                 <button type="submit" class="bouton bouton-acheter">Acheter&nbsp;MesVacances&nbsp;·&nbsp;{{ prix }}&nbsp;€</button>
             </form>
@@ -52,7 +80,9 @@
     <section class="carte presentation-prix">
         <p class="presentation-montant">{{ prix }}&nbsp;€</p>
         <p>Un voyage, son album et son livre en PDF. Paiement unique.</p>
-        {% if is_granted('ROLE_USER') %}
+        {% if is_granted('ROLE_USER') and achatPret %}
+            <a class="bouton bouton-acheter" href="{{ path('creer') }}">Créer mon voyage</a>
+        {% elseif is_granted('ROLE_USER') %}
             <form method="post" action="{{ path('acheter') }}">
                 <button type="submit" class="bouton bouton-acheter">Acheter MesVacances</button>
             </form>
