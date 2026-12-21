@@ -7,7 +7,7 @@
 
 import { appliquerFond, creerPanneauFond } from './fonds.js';
 
-const VERSION = 'v15';
+const VERSION = 'v16';
 const MIN = 4; // taille minimale d'un rectangle, en % de la page
 const TEXTE_LARGEUR_MIN = 5; // largeur minimale d'une zone de texte, en % de la page
 const TEXTE_MODELE = { x: 20, y: 12, w: 60, h: 8, rot: 0, taille: 5, police: 'sans', gras: false, italique: false, couleur: '#1d2b2e', ombre: false, align: 'left', courbe: 0, texte: '' };
@@ -79,7 +79,7 @@ function initCanevas(racine) {
     }
     const pages = [];
     let photoChoisie = null;
-    const SEUIL_DEPLACEMENT_PX = 8;
+    const SEUIL_DEPLACEMENT_PX = 14;
     let departEcran = { x: 0, y: 0 };
     let enEcriture = null; // zone de texte en cours d'écriture (un texte courbé s'affiche alors à plat)
     let modeTexte = null; // page dont le bouton « + Texte » attend qu'on trace la zone de texte
