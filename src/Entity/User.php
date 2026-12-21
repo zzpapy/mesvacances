@@ -33,6 +33,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
+    /** Paiement Stripe confirmé mais pas encore utilisé : il suit le compte, sur tous les appareils. */
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $achatEnAttente = null;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
@@ -97,5 +101,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function getAchatEnAttente(): ?string
+    {
+        return $this->achatEnAttente;
+    }
+
+    public function setAchatEnAttente(?string $achatEnAttente): static
+    {
+        $this->achatEnAttente = $achatEnAttente;
+
+        return $this;
     }
 }
