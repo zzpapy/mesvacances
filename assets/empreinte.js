@@ -171,7 +171,7 @@ async function initReglage() {
         const actif = null !== lire(window.localStorage, CLE);
         activer.hidden = actif;
         retirer.hidden = !actif;
-        etat.textContent = actif ? "Empreinte activée : demandée à chaque ouverture de l'appli." : "Ouvrir l'appli avec ton empreinte";
+        etat.textContent = actif ? 'Empreinte activée' : 'Ouvrir avec ton empreinte';
     };
     afficher();
 

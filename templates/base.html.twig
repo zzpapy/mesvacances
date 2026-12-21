@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0e7c86">
     <link rel="manifest" href="{{ path('manifest') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('icon.svg') }}">
-    <script>try{if(localStorage.getItem('mv_empreinte')&&!sessionStorage.getItem('mv_deverrouille')){document.documentElement.classList.add('verrouille');}}catch(e){}</script>
+    <script>try{if(localStorage.getItem('mv_empreinte')&&!sessionStorage.getItem('mv_deverrouille')){document.documentElement.classList.add('verrouille');}if((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)&&!sessionStorage.getItem('mv_ouvert')){sessionStorage.setItem('mv_ouvert','1');var u=localStorage.getItem('mv_dernier_voyage')||localStorage.getItem('mv_dernier_invite');if(u&&location.pathname==='/'){location.replace(u);}}}catch(e){}</script>
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -32,7 +32,7 @@
     </div>
 
     <div class="bandeau-empreinte" data-empreinte hidden>
-        <span class="bandeau-empreinte-texte" data-empreinte-etat>Ouvrir l'appli avec ton empreinte</span>
+        <span class="bandeau-empreinte-texte" data-empreinte-etat>Ouvrir avec ton empreinte</span>
         <button type="button" class="bandeau-empreinte-bouton" data-empreinte-activer>Activer</button>
         <button type="button" class="bandeau-empreinte-bouton" data-empreinte-retirer hidden>Retirer</button>
     </div>
