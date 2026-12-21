@@ -7,12 +7,21 @@
     <meta name="theme-color" content="#0e7c86">
     <link rel="manifest" href="{{ path('manifest') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('icon.svg') }}">
+    <script>try{if(localStorage.getItem('mv_empreinte')&&!sessionStorage.getItem('mv_deverrouille')){document.documentElement.classList.add('verrouille');}}catch(e){}</script>
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
 </head>
 <body>
+    <div id="verrou" class="verrou">
+        <p class="verrou-titre">MesVacances</p>
+        <p>L'appli est verrouillée.</p>
+        <button type="button" class="bouton" data-verrou-ouvrir>Déverrouiller avec l'empreinte</button>
+        <p class="verrou-message" data-verrou-message></p>
+        <button type="button" class="bouton bouton-clair" data-verrou-retirer hidden>Retirer la protection de cet appareil</button>
+    </div>
+
     <div id="bandeau-pwa" class="bandeau-pwa" hidden>
         <div class="bandeau-pwa-ligne">
             <span class="bandeau-pwa-texte">Installer l'appli MesVacances</span>
@@ -20,6 +29,12 @@
             <button type="button" class="bandeau-pwa-fermer" data-pwa-fermer aria-label="Fermer">×</button>
         </div>
         <p class="bandeau-pwa-aide" data-pwa-aide hidden></p>
+    </div>
+
+    <div class="bandeau-empreinte" data-empreinte hidden>
+        <span class="bandeau-empreinte-texte" data-empreinte-etat>Ouvrir l'appli avec ton empreinte</span>
+        <button type="button" class="bandeau-empreinte-bouton" data-empreinte-activer>Activer</button>
+        <button type="button" class="bandeau-empreinte-bouton" data-empreinte-retirer hidden>Retirer</button>
     </div>
 
     <header class="entete">

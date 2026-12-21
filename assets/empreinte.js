@@ -151,8 +151,18 @@ async function initReglage() {
     const activer = zone.querySelector('[data-empreinte-activer]');
     const retirer = zone.querySelector('[data-empreinte-retirer]');
     const etat = zone.querySelector('[data-empreinte-etat]');
+    const telephone = /Android|iPhone|iPad|iPod/i.test(window.navigator.userAgent);
 
     if (!(await disponible())) {
+        // Sur téléphone, on dit pourquoi le bouton manque ; sur ordinateur, on ne montre rien.
+        if (telephone) {
+            etat.textContent = window.isSecureContext
+                ? "Empreinte indisponible : active un verrouillage d'écran (empreinte, code) sur ce téléphone."
+                : "Empreinte indisponible : la page n'est pas en HTTPS.";
+            activer.hidden = true;
+            retirer.hidden = true;
+            zone.hidden = false;
+        }
         return;
     }
     zone.hidden = false;
@@ -161,17 +171,16 @@ async function initReglage() {
         const actif = null !== lire(window.localStorage, CLE);
         activer.hidden = actif;
         retirer.hidden = !actif;
-        etat.textContent = actif ? "Protection par empreinte activée sur cet appareil : elle sera demandée à chaque ouverture de l'appli." : '';
+        etat.textContent = actif ? "Empreinte activée : demandée à chaque ouverture de l'appli." : "Ouvrir l'appli avec ton empreinte";
     };
     afficher();
 
     activer.addEventListener('click', async () => {
-        etat.textContent = '';
         try {
             await enregistrer();
             ecrire(window.sessionStorage, CLE_SESSION, '1');
         } catch (e) {
-            etat.textContent = "L'empreinte n'a pas pu être enregistrée.";
+            etat.textContent = "L'empreinte n'a pas pu être enregistrée. Réessaie.";
             return;
         }
         afficher();
