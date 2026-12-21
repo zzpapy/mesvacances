@@ -29,6 +29,7 @@ final class Paiement
         $reponse = $this->appeler('POST', '/v1/checkout/sessions', [
             'mode' => 'payment',
             'locale' => 'fr',
+            'allow_promotion_codes' => 'true',
             'success_url' => $urlSucces,
             'cancel_url' => $urlAnnulation,
             'line_items' => [[
@@ -63,7 +64,9 @@ final class Paiement
             return false;
         }
 
-        return 'paid' === ($reponse['payment_status'] ?? null);
+        // « no_payment_required » : session terminée avec un code promo à 100 %.
+        return 'complete' === ($reponse['status'] ?? null)
+            && in_array($reponse['payment_status'] ?? null, ['paid', 'no_payment_required'], true);
     }
 
     private function cle(): string
