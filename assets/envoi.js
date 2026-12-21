@@ -71,14 +71,6 @@ function lier(formulaire) {
     formulaire._bound = true;
 
     const champsFichiers = Array.from(formulaire.querySelectorAll('[data-fichiers]'));
-    const boutonChoix = formulaire.querySelector('[data-choix-ouvrir]');
-    const choix = formulaire.querySelector('[data-choix]');
-
-    if (boutonChoix && choix) {
-        boutonChoix.addEventListener('click', () => {
-            choix.hidden = !choix.hidden;
-        });
-    }
     const champAuteur = formulaire.querySelector('[data-auteur]');
     const caseLieu = formulaire.querySelector('[data-lieu]');
     const barre = formulaire.querySelector('[data-barre]');
@@ -91,13 +83,17 @@ function lier(formulaire) {
     formulaire.addEventListener('submit', (e) => e.preventDefault());
 
     champsFichiers.forEach((champFichiers) => champFichiers.addEventListener('change', async () => {
-        const fichiers = Array.from(champFichiers.files);
-        if (fichiers.length === 0) {
+        // Le menu natif laisse choisir n'importe quel fichier : on ne garde que les images.
+        const choisis = Array.from(champFichiers.files);
+        const fichiers = choisis.filter((f) => f.type.indexOf('image/') === 0);
+        if (choisis.length === 0) {
             return;
         }
-
-        if (choix) {
-            choix.hidden = true;
+        if (fichiers.length === 0) {
+            champFichiers.value = '';
+            etat.classList.add('erreur');
+            etat.textContent = 'Choisis des photos (JPEG, PNG ou WebP).';
+            return;
         }
 
         const auteur = champAuteur.value.trim();
