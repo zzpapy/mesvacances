@@ -28,7 +28,7 @@ class SecurityController extends AbstractController
             return $this->redirectToRoute('dernier_voyage');
         }
 
-        return $this->render('connexion.html.twig', [
+        return $this->render('security/connexion.html.twig', [
             'dernierEmail' => $authentification->getLastUsername(),
             'erreur' => null !== $authentification->getLastAuthenticationError(),
         ]);
